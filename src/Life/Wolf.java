@@ -14,6 +14,8 @@ public class Wolf extends Animals{
 
 
         walk(w);
+        eatRabbit(w);
+        die(w);
     }
 
 

@@ -18,7 +18,7 @@ public class Main {
 
     public static void main(String[] args) throws FileNotFoundException{
 
-        Scanner scanner = new Scanner(new File("inputs/week-1/t1-2cde.txt"));
+        Scanner scanner = new Scanner(new File("inputs/week-2/t2-2a.txt"));
 
         int size = Integer.parseInt(scanner.nextLine().trim());
         int delay = 1000;

@@ -93,4 +93,15 @@ public abstract class Animals implements Actor {
     protected boolean hasHomeBurrow(World w) {
         return homeBurrow != null && w.contains(homeBurrow) && w.isOnTile(homeBurrow);
     }
+
+    public void eatRabbit(World w) {
+        for (Location tile : w.getSurroundingTiles(w.getLocation(this))) {
+            if (w.getTile(tile) instanceof Rabbit rabbit) {
+                w.delete(rabbit);
+                return;
+            }
+        }
+    }
+
+
 }
