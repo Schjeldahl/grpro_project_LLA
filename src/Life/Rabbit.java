@@ -75,13 +75,14 @@ public class Rabbit extends Animals {
             return;
         }
 
+        // Dig hole
         Location l = w.getLocation(this);
         Object ground = w.getNonBlocking(l);
 
         if (ground instanceof Burrow burrow) {
             setHomeBurrow(burrow);
         } else if (ground == null && r.nextInt(10) == 0) {
-            Burrow burrow = new Burrow(false);
+            Burrow burrow = new Burrow(false); // false bestemmer hullets størrelse
             w.setTile(l, burrow);
             setHomeBurrow(burrow);
         }

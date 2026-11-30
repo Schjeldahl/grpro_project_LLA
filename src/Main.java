@@ -53,6 +53,7 @@ public class Main {
                 amount = Integer.parseInt(amountText);
             }
 
+
             for (int i = 0; i < amount; i++) {
                 switch (type) {
                     case "grass":

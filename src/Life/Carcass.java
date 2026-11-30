@@ -25,19 +25,12 @@ public class Carcass implements Actor, NonBlocking, DynamicDisplayInformationPro
     decompose(w);
     }
 
-    // Ændrer billedet(størrelsen) af odslet afhængigt af størrelsen på dyret der er dødt.
-    @Override
-    public DisplayInformation getInformation() {
-        if (isABigAnimal) {
-            return new DisplayInformation(Color.blue, "carcass");
-        } else {
-            return new DisplayInformation(Color.blue, "carcass-small");
-        }
-    }
 
     public void age() {
         age++;
     }
+
+    // Decomposed carcass grows fungi. true / false decides the size of the fungi
     public void decompose(World w) {
         if(age >= 5) {
             Location location = w.getLocation(this);
@@ -50,5 +43,17 @@ public class Carcass implements Actor, NonBlocking, DynamicDisplayInformationPro
         }
     }
 
+    public boolean isABigAnimal() {
+        return isABigAnimal;
+    }
 
+    // Ændrer billedet(størrelsen) af odslet afhængigt af størrelsen på dyret der er dødt.
+    @Override
+    public DisplayInformation getInformation() {
+        if (isABigAnimal) {
+            return new DisplayInformation(Color.blue, "carcass");
+        } else {
+            return new DisplayInformation(Color.blue, "carcass-small");
+        }
+    }
 }

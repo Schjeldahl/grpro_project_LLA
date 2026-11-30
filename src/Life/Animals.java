@@ -73,7 +73,7 @@ public abstract class Animals implements Actor {
         if (energy <= 0) {
             Location location = w.getLocation(this);
             w.delete(this);
-            if (this instanceof Rabbit) {
+            if (this instanceof Rabbit) { // true / false decides the size of the fungi
                 w.setTile(location, new Carcass(false));
             } else {
                 w.setTile(location, new Carcass(true));
