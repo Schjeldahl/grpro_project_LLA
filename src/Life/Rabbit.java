@@ -81,7 +81,7 @@ public class Rabbit extends Animals {
         if (ground instanceof Burrow burrow) {
             setHomeBurrow(burrow);
         } else if (ground == null && r.nextInt(10) == 0) {
-            Burrow burrow = new Burrow();
+            Burrow burrow = new Burrow(false);
             w.setTile(l, burrow);
             setHomeBurrow(burrow);
         }

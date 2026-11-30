@@ -3,7 +3,6 @@ import java.util.*;
 
 import Life.Grass;
 import Life.Burrow;
-import Life.WolfBurrow;
 import Life.Rabbit;
 import Life.Wolf;
 import Life.Bear;
@@ -18,6 +17,7 @@ public class Main {
 
     public static void main(String[] args) throws FileNotFoundException{
 
+        // Aflæsning af fil og oprettelse af verden med størrelse bestet af fil.
         Scanner scanner = new Scanner(new File("inputs/week-1/t1-2cde.txt"));
 
         int size = Integer.parseInt(scanner.nextLine().trim());
@@ -29,7 +29,7 @@ public class Main {
         Placement placement = new Placement(w, size);
 
         //Indlæsning og placering af objekter (se evt. Placement.java)
-
+        //Scanneren læser næste linje i filen og opdeler den i typen af dyr/organisme og hvor mange der er
         while (scanner.hasNextLine()) {
             String line = scanner.nextLine();
             if (line.isEmpty()) {
@@ -59,7 +59,7 @@ public class Main {
                         placement.placeBlocking(new Rabbit(0, 100, null));
                         break;
                     case "burrow":
-                        placement.placeNonBlocking(new Burrow());
+                        placement.placeNonBlocking(new Burrow(false));
                         break;
                     case "wolf":
                         placement.placeBlocking(new Wolf());
@@ -72,18 +72,16 @@ public class Main {
                 }}
         }
 
+        // Her bestemmes der hvordan de forskelloige dyr og planter skal se ud. De skal vises med billede eller med back-up-farve
         DisplayInformation grass = new DisplayInformation(Color.green, "grass");
         p.setDisplayInformation(Grass.class, grass);
         DisplayInformation rabbit = new DisplayInformation(Color.black, "rabbit-small");
         p.setDisplayInformation(Rabbit.class, rabbit);
-        DisplayInformation burrow = new DisplayInformation(Color.blue, "hole-small");
-        p.setDisplayInformation(Burrow.class, burrow);
         DisplayInformation wolf = new DisplayInformation(Color.gray, "wolf");
         p.setDisplayInformation(Wolf.class, wolf);
-        DisplayInformation wolfBurrow = new DisplayInformation(Color.blue, "hole");
-        p.setDisplayInformation(WolfBurrow.class, wolfBurrow);
         DisplayInformation bear = new DisplayInformation(Color.yellow, "bear");
         p.setDisplayInformation(Bear.class, bear);
+
         p.show();
         for (int i = 0; i < 200; i++) {
             p.simulate();
