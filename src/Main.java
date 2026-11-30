@@ -10,6 +10,7 @@ import Life.Bush;
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.Program;
 import itumulator.world.World;
+import itumulator.world.Location;
 import java.util.Scanner;
 import java.io.File;
 import java.io.FileNotFoundException;
@@ -30,12 +31,14 @@ public class Main {
         Placement placement = new Placement(w, size);
 
         //Indlæsning og placering af objekter (se evt. Placement.java)
-        //Scanneren læser næste linje i filen og opdeler den i typen af dyr/organisme og hvor mange der er
+        //Scanneren læser næste linje i filen og opdeler den i typen af dyr/organisme og hvor mange der er, og om der følger koordinater med
         while (scanner.hasNextLine()) {
             String line = scanner.nextLine();
+
             if (line.isEmpty()) {
                 continue;
             }
+
             String[] parts = line.trim().split("\s+");
             String type = parts[0];
             String amountText = parts[1];
@@ -45,7 +48,6 @@ public class Main {
                 String[] bounds = amountText.split("-");
                 int min = Integer.parseInt(bounds[0]);
                 int max = Integer.parseInt(bounds[1]);
-
                 amount = min + r.nextInt(max - min + 1);
             } else {
                 amount = Integer.parseInt(amountText);
@@ -65,11 +67,17 @@ public class Main {
                     case "wolf":
                         placement.placeBlocking(new Wolf());
                         break;
-                    case "bear":
-                        placement.placeBlocking(new Bear());
-                        break;
                     case "berry":
                         placement.placeNonBlocking(new Bush());
+                        break;
+                    case "bear":
+                        String coordinates = parts[2].replace("(", "").replace(")", "");
+                        String[] xy = coordinates.split(",");
+                        Location homeLocation = new Location(
+                                Integer.parseInt(xy[0]),
+                                Integer.parseInt(xy[1])
+                        );
+                        w.setTile(homeLocation, new Bear(homeLocation));
                         break;
                     default:
                         throw new IllegalArgumentException("Ukendt type: " + type);

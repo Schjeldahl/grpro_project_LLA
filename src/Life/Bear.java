@@ -10,16 +10,17 @@ public class Bear extends Animals{
 
     private Location homeLocation;
 
-    public Bear(){
+    public Bear(Location homeLocation){
+        if (homeLocation == null) {
+        throw new IllegalArgumentException("Bjørn mangler koordinater");
+        }
+
         super(0, 100, null);
+        this.homeLocation = homeLocation;
     }
 
     @Override
     public void act(World w){
-        if (homeLocation == null) {
-            homeLocation = w.getLocation(this);
-        }
-
         walk(w);
         age();
         mate(w);
@@ -34,7 +35,7 @@ public class Bear extends Animals{
             if (w.getTile(neighbour) instanceof Bear) {
                 if (!list.isEmpty() && super.getAge()>=5) {
                     Location l = list.get(r.nextInt(list.size()));
-                    w.setTile(l, new Bear());
+                    w.setTile(l, new Bear(l));
                 }
             }
         }
