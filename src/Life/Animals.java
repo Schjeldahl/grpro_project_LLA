@@ -16,9 +16,9 @@ public abstract class Animals implements Actor {
     private int energy;
     private Burrow homeBurrow;
 
-    Animals(int Age, int Energy, Burrow homeBurrow) {
-        this.age = Age;
-        this.energy = Energy;
+    Animals(int age, int energy, Burrow homeBurrow) {
+        this.age = age;
+        this.energy = energy;
         this.homeBurrow = homeBurrow;
     }
 

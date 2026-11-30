@@ -7,12 +7,18 @@ import java.util.List;
 import java.util.Set;
 
 public class Bear extends Animals{
+
+    private Location homeLocation;
+
     public Bear(){
         super(0, 100, null);
     }
 
     @Override
     public void act(World w){
+        if (homeLocation == null) {
+            homeLocation = w.getLocation(this);
+        }
 
         walk(w);
         age();
@@ -24,29 +30,42 @@ public class Bear extends Animals{
     public void mate(World w) {
         for (Location neighbour : w.getSurroundingTiles(w.getLocation(this))) {
             Set<Location> empty = w.getEmptySurroundingTiles(w.getLocation(this));
-            List<Location> list2 = new ArrayList<>(empty);
+            List<Location> list = new ArrayList<>(empty);
             if (w.getTile(neighbour) instanceof Bear) {
-                if (!list2.isEmpty() && super.getAge()>=5) {
-                    Location l = list2.get(r.nextInt(list2.size()));
+                if (!list.isEmpty() && super.getAge()>=5) {
+                    Location l = list.get(r.nextInt(list.size()));
                     w.setTile(l, new Bear());
                 }
             }
         }
     }
 
-    @Override
+    // Bjørnen kan kun bevæge sig rundt indenfor sin hjemmebase.
+   @Override
     public void walk(World w) {
-        var home = w.getLocation(this);
-        Set<Location> neighbours = w.getEmptySurroundingTiles(home);
-        List<Location> list = new ArrayList<>(neighbours);
-        if (!list.isEmpty()) {
-            Location l = list.get(r.nextInt(list.size()));
-            w.move(this, l);
+        Set<Location> homeArea = w.getSurroundingTiles(homeLocation, 2);
+        Set<Location> emptyNeighbours =
+                w.getEmptySurroundingTiles(w.getLocation(this));
+
+        homeArea.retainAll(emptyNeighbours);
+
+        if (!homeArea.isEmpty()) {
+            List<Location> possibleMoves = new ArrayList<>(homeArea);
+            Location next = possibleMoves.get(r.nextInt(possibleMoves.size()));
+            w.move(this, next);
         }
+
         super.gainEnergy(-1);
     }
 
     public void eat(World w) {
+        if (w.getNonBlocking(w.getLocation(this)) instanceof Bush bush) {
+            if (bush.hasBerries()) {
+                bush.eatenBerries();
+                gainEnergy(3);
 
+            }
+        }
+        //if (w.getBlocking(w.getLocation(this)) instanceof Wolf || instanceof Rabbit) { }
     }
 }

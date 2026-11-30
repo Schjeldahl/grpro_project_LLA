@@ -11,16 +11,37 @@ import java.awt.*;
 public class Bush implements Actor, NonBlocking, DynamicDisplayInformationProvider {
 
 
-    private final boolean hasBerries;
+   private boolean hasBerries = false;
+   private int age = 0;
 
-    public Bush(boolean hasBerries) {
-        this.hasBerries = hasBerries;
-    }
 
     @Override
     public void act(World w) {
-
+    age();
+    growBerries();
     }
+
+    public void age() {
+        age++;
+    }
+
+    public boolean hasBerries() {
+        return hasBerries;
+    }
+
+
+    public void eatenBerries() {
+        age = 0;
+        hasBerries = false;
+    }
+
+    public void growBerries() {
+        if (age >= 3) {
+            hasBerries = true;
+        }
+    }
+
+
 
     // Ændrer billedet af hullet afhængigt af om der er bær på eller ikke.
     @Override
