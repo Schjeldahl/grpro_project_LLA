@@ -35,7 +35,7 @@ public class Fungi implements Actor, NonBlocking, DynamicDisplayInformationProvi
             if(!list.isEmpty()) {
                 for (Location l : list) {
                     if(!w.containsNonBlocking(l)) {
-                        w.setTile(l, new Fungi());
+                        w.setTile(l, new Fungi(isABigAnimal()));
                     }
 
                 }

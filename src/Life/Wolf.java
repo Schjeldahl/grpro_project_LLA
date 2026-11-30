@@ -1,5 +1,7 @@
 package Life;
 import itumulator.world.World;
+import itumulator.world.Location;
+
 
 public class Wolf extends Animals{
     public Wolf(){
