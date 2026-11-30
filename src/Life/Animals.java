@@ -71,7 +71,14 @@ public abstract class Animals implements Actor {
 
     public void die(World w) {
         if (energy <= 0) {
+            Location location = w.getLocation(this);
             w.delete(this);
+            if (this instanceof Rabbit) {
+                w.setTile(location, new Carcass(false));
+            } else {
+                w.setTile(location, new Carcass(true));
+            }
+
         }
     }
     protected int getAge() {

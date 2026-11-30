@@ -20,7 +20,7 @@ public class Main {
     public static void main(String[] args) throws FileNotFoundException{
 
         // Aflæsning af fil og oprettelse af verden med størrelse bestet af fil.
-        Scanner scanner = new Scanner(new File("inputs/week-2/t2-6a.txt"));
+        Scanner scanner = new Scanner(new File("inputs/week-2/t2-1c.txt"));
 
         int size = Integer.parseInt(scanner.nextLine().trim());
         int delay = 1000;
@@ -59,7 +59,7 @@ public class Main {
                         placement.placeNonBlocking(new Grass());
                         break;
                     case "rabbit":
-                        placement.placeBlocking(new Rabbit(0, 100, null));
+                        placement.placeBlocking(new Rabbit(0, 10, null));
                         break;
                     case "burrow":
                         placement.placeNonBlocking(new Burrow(false));

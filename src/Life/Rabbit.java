@@ -8,8 +8,8 @@ import java.util.List;
 public class Rabbit extends Animals {
 
 
-    public Rabbit(int Age, int Energy, Burrow HomeBurrow) {
-        super(Age, Energy, HomeBurrow);
+    public Rabbit(int age, int energy, Burrow homeBurrow) {
+        super(age, energy, homeBurrow);
     }
 
     @Override
