@@ -59,7 +59,7 @@ public class Main {
                         placement.placeNonBlocking(new Grass());
                         break;
                     case "rabbit":
-                        placement.placeBlocking(new Rabbit(0, 10, null));
+                        placement.placeBlocking(new Rabbit(0, 3, null));
                         break;
                     case "burrow":
                         placement.placeNonBlocking(new Burrow(false));

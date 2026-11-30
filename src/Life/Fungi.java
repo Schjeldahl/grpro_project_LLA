@@ -20,7 +20,6 @@ public class Fungi implements Actor, NonBlocking, DynamicDisplayInformationProvi
 
     @Override
     public void act(World w) {
-
     }
 
     // Ændrer billedet(størrelsen) af svampen afhængigt af størrelsen på dyret der er dødt.

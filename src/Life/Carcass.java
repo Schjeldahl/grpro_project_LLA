@@ -3,6 +3,7 @@ package Life;
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.DynamicDisplayInformationProvider;
 import itumulator.simulator.Actor;
+import itumulator.world.Location;
 import itumulator.world.NonBlocking;
 import itumulator.world.World;
 
@@ -12,7 +13,6 @@ public class Carcass implements Actor, NonBlocking, DynamicDisplayInformationPro
 
 
     private final boolean isABigAnimal;
-
     int age;
 
     public Carcass (boolean isABigAnimal) {
@@ -21,7 +21,8 @@ public class Carcass implements Actor, NonBlocking, DynamicDisplayInformationPro
 
     @Override
     public void act(World w) {
-
+    age();
+    decompose(w);
     }
 
     // Ændrer billedet(størrelsen) af odslet afhængigt af størrelsen på dyret der er dødt.
@@ -31,6 +32,21 @@ public class Carcass implements Actor, NonBlocking, DynamicDisplayInformationPro
             return new DisplayInformation(Color.blue, "carcass");
         } else {
             return new DisplayInformation(Color.blue, "carcass-small");
+        }
+    }
+
+    public void age() {
+        age++;
+    }
+    public void decompose(World w) {
+        if(age >= 5) {
+            Location location = w.getLocation(this);
+            w.delete(this);
+            if (isABigAnimal) {
+                w.setTile(location, new Fungi(true));
+            } else {
+                w.setTile(location, new Fungi(false));
+            }
         }
     }
 
