@@ -14,7 +14,7 @@ class RabbitTest {
         Location entrance = new Location(2,2);
 
         w.setTile(new Location(0, 0), rabbit);
-        w.setTile(entrance, new Burrow());
+        w.setTile(entrance, new Burrow(false));
 
         w.setNight();
         rabbit.act(w);
