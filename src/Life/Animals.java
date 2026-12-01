@@ -4,10 +4,7 @@ import itumulator.simulator.Actor;
 import itumulator.world.Location;
 import itumulator.world.World;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Set;
-import java.util.Random;
+import java.util.*;
 
 public abstract class Animals implements Actor {
 
@@ -32,6 +29,7 @@ public abstract class Animals implements Actor {
         walk(w);
         die(w);
     }
+
     public void wakeUp(World w) {
         if (!w.isOnTile(this)) {
             if (w.isNight()) {
@@ -42,6 +40,7 @@ public abstract class Animals implements Actor {
                 w.delete(this);
                 return;
             }
+
             Location entrance = w.getLocation(homeBurrow);
             Set<Location> exits = w.getEmptySurroundingTiles(entrance);
 
@@ -68,19 +67,27 @@ public abstract class Animals implements Actor {
         energy--;
     }
 
-
+// An animal dies when it doesnt have any energy left. When an animal dies it becomes a carcass.
     public void die(World w) {
-        if (energy <= 0) {
-            Location location = w.getLocation(this);
-            w.delete(this);
-            if (this instanceof Rabbit) { // true / false decides the size of the fungi
-                w.setTile(location, new Carcass(false));
-            } else {
-                w.setTile(location, new Carcass(true));
-            }
-
+        if (energy > 0) {
+            return;
         }
+
+        Location location = w.getLocation(this);
+        boolean bigCarcass = !(this instanceof Rabbit);
+        w.delete(this);
+
+            if (w.containsNonBlocking(location)) {
+                Object object = w.getNonBlocking(location);
+                w.delete(object);
+            }
+            if (bigCarcass) { // true / false decides the size of the fungi
+                w.setTile(location, new Carcass(true, false));
+            } else {
+                w.setTile(location, new Carcass(false, false));
+            }
     }
+
     protected int getAge() {
         return age;
     }

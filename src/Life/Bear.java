@@ -8,7 +8,7 @@ import java.util.Set;
 
 public class Bear extends Animals{
 
-    private Location homeLocation;
+    private final Location homeLocation;
 
     public Bear(Location homeLocation){
         if (homeLocation == null) {
@@ -60,6 +60,8 @@ public class Bear extends Animals{
     }
 
     public void eat(World w) {
+
+        // Spis bær
         if (w.getNonBlocking(w.getLocation(this)) instanceof Bush bush) {
             if (bush.hasBerries()) {
                 bush.eatenBerries();
@@ -67,6 +69,27 @@ public class Bear extends Animals{
 
             }
         }
-        //if (w.getBlocking(w.getLocation(this)) instanceof Wolf || instanceof Rabbit) { }
+
+        // Spis ådsel
+        if (w.getNonBlocking(w.getLocation(this)) instanceof Carcass carcass) {
+
+            int maxMeal = 0;
+
+
+            if (getAge() <= 10) {
+                maxMeal = 6;
+            } else if (getAge() <= 14) {
+                maxMeal = 4;
+            }
+
+            // Bjørnen kan ikke spise mere energi end ådslet har. Herefter får ulven energi og ådslet mister energi.
+            int foodEnergy = Math.min(maxMeal, carcass.getEnergy());
+
+            if (foodEnergy > 0) {
+                carcass.eatenCarcass(foodEnergy);
+                gainEnergy(foodEnergy);
+            }
+
+        }
     }
 }

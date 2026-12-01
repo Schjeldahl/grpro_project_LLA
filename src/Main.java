@@ -1,12 +1,7 @@
 import java.awt.Color;
 import java.util.*;
 
-import Life.Grass;
-import Life.Burrow;
-import Life.Rabbit;
-import Life.Wolf;
-import Life.Bear;
-import Life.Bush;
+import Life.*;
 import itumulator.executable.DisplayInformation;
 import itumulator.executable.Program;
 import itumulator.world.World;
@@ -20,7 +15,7 @@ public class Main {
     public static void main(String[] args) throws FileNotFoundException{
 
         // Aflæsning af fil og oprettelse af verden med størrelse bestet af fil.
-        Scanner scanner = new Scanner(new File("inputs/week-2/t2-1c.txt"));
+        Scanner scanner = new Scanner(new File("inputs/week-1/t1-1a.txt"));
 
         int size = Integer.parseInt(scanner.nextLine().trim());
         int delay = 1000;
@@ -60,7 +55,7 @@ public class Main {
                         placement.placeNonBlocking(new Grass());
                         break;
                     case "rabbit":
-                        placement.placeBlocking(new Rabbit(0, 3, null));
+                        placement.placeBlocking(new Rabbit(0, 6, null));
                         break;
                     case "burrow":
                         placement.placeNonBlocking(new Burrow(false));
@@ -94,6 +89,8 @@ public class Main {
         p.setDisplayInformation(Wolf.class, wolf);
         DisplayInformation bear = new DisplayInformation(Color.yellow, "bear");
         p.setDisplayInformation(Bear.class, bear);
+
+
 
         p.show();
         for (int i = 0; i < 200; i++) {

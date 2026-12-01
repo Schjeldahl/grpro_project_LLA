@@ -13,10 +13,19 @@ public class Carcass implements Actor, NonBlocking, DynamicDisplayInformationPro
 
 
     private final boolean isABigAnimal;
-    int age;
+    private boolean hasFungi;
+    private int age;
+    private int energy;
 
-    public Carcass (boolean isABigAnimal) {
+    public Carcass (boolean isABigAnimal, boolean hasFungi) {
         this.isABigAnimal = isABigAnimal;
+        this.hasFungi = hasFungi;
+
+        if (isABigAnimal) {
+            this.energy = 10;
+        } else {
+            this.energy = 6;
+        }
     }
 
     @Override
@@ -30,15 +39,35 @@ public class Carcass implements Actor, NonBlocking, DynamicDisplayInformationPro
         age++;
     }
 
-    // Decomposed carcass grows fungi. true / false decides the size of the fungi
+
+    public int getEnergy() {
+        return energy;
+    }
+    // The animal that eats the carcass decides how much of the energy it eats.
+    public void eatenCarcass(int eaten) {
+        energy = energy - eaten;
+    }
+
+    public void growFungi() {
+        hasFungi = true;
+    }
+
+    public boolean hasFungi() {
+        return hasFungi;
+    }
+
+    // Decomposed carcass can grow fungi if there already is fungus in the body. true / false decides the size of the fungi
     public void decompose(World w) {
-        if(age >= 5) {
+        if (age > 6 || energy <= 0) {
             Location location = w.getLocation(this);
             w.delete(this);
-            if (isABigAnimal) {
-                w.setTile(location, new Fungi(true));
-            } else {
-                w.setTile(location, new Fungi(false));
+            if (hasFungi && energy > 0) {
+                if (isABigAnimal) {
+                    w.setTile(location, new Fungi(true));
+                } else {
+                    w.setTile(location, new Fungi(false));
+                }
+
             }
         }
     }

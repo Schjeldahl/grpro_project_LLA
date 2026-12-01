@@ -8,15 +8,14 @@ import itumulator.world.NonBlocking;
 import itumulator.world.World;
 
 import java.awt.*;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 
 
 public class Fungi implements Actor, NonBlocking, DynamicDisplayInformationProvider {
 
 
     private final boolean isABigAnimal;
+    private int age = 0;
 
     public Fungi (boolean isABigAnimal) {
         this.isABigAnimal = isABigAnimal;
@@ -25,27 +24,46 @@ public class Fungi implements Actor, NonBlocking, DynamicDisplayInformationProvi
     @Override
     public void act(World w) {
         grow(w);
+        age();
+        die(w);
     }
 
-    // Fungi spreads to tiles up to 2 radius away.
+    // Fungi spreads to tiles up to 2 radius away if there is a carcass.
     public void grow(World w) {
-        if(w.isNight()) {
-            Set<Location> neighbours = w.getSurroundingTiles(2);
-            List<Location> list = new ArrayList<>(neighbours);
-            if(!list.isEmpty()) {
-                for (Location l : list) {
-                    if(!w.containsNonBlocking(l)) {
-                        w.setTile(l, new Fungi(isABigAnimal()));
-                    }
-
-                }
-            }
+        if(!w.isNight()) {
+            return;
         }
+        Location currentLocation = w.getLocation(this);
+
+            Set<Location> neighbours = w.getSurroundingTiles(currentLocation, 2);
+
+            for (Location location : neighbours)
+                if (w.getTile(location) instanceof Carcass carcass && !carcass.hasFungi()) {
+                    carcass.growFungi();
+            }
+
     }
 
     public boolean isABigAnimal() {
         return isABigAnimal;
     }
+
+public void age() {
+    age++;
+}
+
+public void die(World w) {
+    Location currentLocation = w.getLocation(this);
+
+    if (isABigAnimal() && age > 10) {
+        w.delete(this);
+        w.setTile(currentLocation, new Grass());
+    } else if (!isABigAnimal() && age > 6) {
+        w.delete(this);
+        w.setTile(currentLocation, new Grass());
+    }
+}
+
 
     // Ændrer billedet(størrelsen) af svampen afhængigt af størrelsen på dyret der er dødt.
     @Override
