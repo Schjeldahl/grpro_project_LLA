@@ -36,7 +36,18 @@ public class Main {
 
             String[] parts = line.trim().split("\s+");
             String type = parts[0];
-            String amountText = parts[1];
+            String amountText = null;
+            boolean hasFungi = false;
+
+            if(type.equals("Carcass") && parts.length >= 3) {
+                if(parts[1].equals("fungi")) {
+                    amountText = parts[2];
+                    hasFungi = true;
+                }
+            } else {
+                amountText = parts[1];
+            }
+
             int amount;
 
             if (amountText.contains("-")) {
@@ -65,6 +76,9 @@ public class Main {
                         break;
                     case "berry":
                         placement.placeNonBlocking(new Bush());
+                        break;
+                    case "Carcass":
+                        placement.placeNonBlocking(new Carcass(hasFungi));
                         break;
                     case "bear":
                         if(parts.length >= 3) {
