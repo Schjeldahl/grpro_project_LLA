@@ -97,9 +97,9 @@ public class Bear extends Animals {
     }
 
     public void attack(World w, Location animalLocation) {
-        Object tile = w.getTile(animalLocation);
+        Object object = w.getTile(animalLocation);
 
-        if (tile instanceof Animals animal && !(animal instanceof Bear)) {
+        if (object instanceof Animals animal && !(animal instanceof Bear)) {
             animal.die(w);
         }
     }
@@ -211,9 +211,9 @@ public class Bear extends Animals {
             int maxMeal = 0;
 
 
-            if (getAge() <= 10) {
+            if (getAge() < 10) {
                 maxMeal = 6;
-            } else if (getAge() <= 14) {
+            } else if (getAge() >= 10) {
                 maxMeal = 4;
             }
 

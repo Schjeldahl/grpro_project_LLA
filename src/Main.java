@@ -15,7 +15,7 @@ public class Main {
     public static void main(String[] args) throws FileNotFoundException{
 
         // Aflæsning af fil og oprettelse af verden med størrelse bestet af fil.
-        Scanner scanner = new Scanner(new File("inputs/week-2/tf2-2.txt"));
+        Scanner scanner = new Scanner(new File("inputs/week-2/tf2-4.txt"));
 
         int size = Integer.parseInt(scanner.nextLine().trim());
         int delay = 1000;
@@ -34,9 +34,20 @@ public class Main {
                 continue;
             }
 
-            String[] parts = line.trim().split("\\s+");
+            String[] parts = line.trim().split("\s+");
             String type = parts[0];
-            String amountText = parts[1];
+            String amountText = null;
+            boolean hasFungi = false;
+
+            if(type.equals("Carcass") && parts.length >= 3) {
+                if(parts[1].equals("fungi")) {
+                    amountText = parts[2];
+                    hasFungi = true;
+                }
+            } else {
+                amountText = parts[1];
+            }
+
             int amount;
 
             if (amountText.contains("-")) {
@@ -46,19 +57,6 @@ public class Main {
                 amount = min + r.nextInt(max - min + 1);
             } else {
                 amount = Integer.parseInt(amountText);
-            }
-
-            Location bearHomeLocation = null;
-            if (type.equals("bear") && parts.length >= 3) {
-                String coordinates = parts[2].replace("(", "").replace(")", "");
-                String[] xy = coordinates.split(",");
-                if (xy.length != 2) {
-                    throw new IllegalArgumentException("Ugyldige bjørnekoordinater: " + parts[2]);
-                }
-                bearHomeLocation = new Location(
-                        Integer.parseInt(xy[0]),
-                        Integer.parseInt(xy[1])
-                );
             }
 
 
@@ -79,25 +77,26 @@ public class Main {
                     case "berry":
                         placement.placeNonBlocking(new Bush());
                         break;
+                    case "Carcass":
+                        placement.placeNonBlocking(new Carcass(true, hasFungi));
+                        break;
                     case "bear":
-                        if (parts.length >= 3 && i == 0) {
+                        if(parts.length >= 3) {
                             String coordinates = parts[2].replace("(", "").replace(")", "");
                             String[] xy = coordinates.split(",");
                             Location homeLocation = new Location(
                                     Integer.parseInt(xy[0]),
                                     Integer.parseInt(xy[1])
                             );
-                            placement.placeBlocking(homeLocation, Bear::new);
-                        } else {
-                            placement.placeBlocking(Bear::new);
+                            w.setTile(homeLocation, new Bear(homeLocation));
+                            break;
                         }
-                        break;
                     default:
                         throw new IllegalArgumentException("Ukendt type: " + type);
                 }}
         }
 
-        // Her bestemmes der hvordan de forskellige dyr og planter skal se ud. De skal vises med billede eller med back-up-farve
+        // Her bestemmes der hvordan de forskelloige dyr og planter skal se ud. De skal vises med billede eller med back-up-farve
         DisplayInformation grass = new DisplayInformation(Color.green, "grass");
         p.setDisplayInformation(Grass.class, grass);
         DisplayInformation rabbit = new DisplayInformation(Color.black, "rabbit-small");
