@@ -4,10 +4,7 @@ import itumulator.simulator.Actor;
 import itumulator.world.Location;
 import itumulator.world.World;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Set;
-import java.util.Random;
+import java.util.*;
 
 public abstract class Animals implements Actor {
 
@@ -16,9 +13,9 @@ public abstract class Animals implements Actor {
     private int energy;
     private Burrow homeBurrow;
 
-    Animals(int Age, int Energy, Burrow homeBurrow) {
-        this.age = Age;
-        this.energy = Energy;
+    Animals(int age, int energy, Burrow homeBurrow) {
+        this.age = age;
+        this.energy = energy;
         this.homeBurrow = homeBurrow;
     }
 
@@ -33,10 +30,6 @@ public abstract class Animals implements Actor {
         die(w);
     }
 
-    /** This method makes the animal wake up and places it on an empty tile next to
-     * its home burrow
-     * @param w Tells the method what world it's working in
-     */
     public void wakeUp(World w) {
         if (!w.isOnTile(this)) {
             if (w.isNight()) {
@@ -47,6 +40,7 @@ public abstract class Animals implements Actor {
                 w.delete(this);
                 return;
             }
+
             Location entrance = w.getLocation(homeBurrow);
             Set<Location> exits = w.getEmptySurroundingTiles(entrance);
 
@@ -57,18 +51,12 @@ public abstract class Animals implements Actor {
     }
 
 
-    /** This method increases the age of the entity
-     *
-     */
-    public void age() {
 
+    public void age() {
         age++;
     }
 
-    /** This method makes the animals able to move around and takes energy away
-     *
-     * @param w tells the method what world it's working in
-     */
+
     public void walk(World w) {
         Set<Location> neighbours = w.getEmptySurroundingTiles(w.getLocation(this));
         List<Location> list = new ArrayList<>(neighbours);
@@ -79,54 +67,43 @@ public abstract class Animals implements Actor {
         energy--;
     }
 
-    /** This method deletes the entity when it dies
-     *
-     * @param w tells the method what world it's working in
-     */
+// An animal dies when it doesnt have any energy left. When an animal dies it becomes a carcass.
     public void die(World w) {
-        if (energy <= 0) {
-            w.delete(this);
+        if (energy > 0) {
+            return;
         }
+
+        Location location = w.getLocation(this);
+        boolean bigCarcass = !(this instanceof Rabbit);
+        w.delete(this);
+
+            if (w.containsNonBlocking(location)) {
+                Object object = w.getNonBlocking(location);
+                w.delete(object);
+            }
+            if (bigCarcass) { // true / false decides the size of the fungi
+                w.setTile(location, new Carcass(true, false));
+            } else {
+                w.setTile(location, new Carcass(false, false));
+            }
     }
 
-    /** This method just returns the age of the animal that called it
-     *
-     * @return the age
-     */
     protected int getAge() {
-
         return age;
     }
 
-    /** this method puts energy in the animals energy count
-     *
-     * @param amount the amount of energy that needs to be added to the energy count
-     */
     protected void gainEnergy(int amount) {
         energy += amount;
     }
 
-    /** This method returns the home burrow of the animal that called it
-     *
-     * @return the home burrow
-     */
     protected Burrow getHomeBurrow() {
         return homeBurrow;
     }
 
-    /** This method sets the burrow give as the home burrow for the animal that
-     * calls it
-     * @param burrow this is the burrow that is going to be set to home burrow
-     */
     protected void setHomeBurrow(Burrow burrow) {
         homeBurrow = burrow;
     }
 
-    /** This method returns a true or false value depending on whether the animal
-     * has a home burrow
-      * @param w This tells the method what world it is working in
-     * @return it returns a true or false statement
-     */
     protected boolean hasHomeBurrow(World w) {
         return homeBurrow != null && w.contains(homeBurrow) && w.isOnTile(homeBurrow);
     }

@@ -8,8 +8,8 @@ import java.util.List;
 public class Rabbit extends Animals {
 
 
-    public Rabbit(int Age, int Energy, Burrow HomeBurrow) {
-        super(Age, Energy, HomeBurrow);
+    public Rabbit(int age, int energy, Burrow homeBurrow) {
+        super(age, energy, homeBurrow);
     }
 
     @Override
@@ -82,13 +82,14 @@ public class Rabbit extends Animals {
             return;
         }
 
+        // Dig hole
         Location l = w.getLocation(this);
         Object ground = w.getNonBlocking(l);
 
         if (ground instanceof Burrow burrow) {
             setHomeBurrow(burrow);
         } else if (ground == null && r.nextInt(10) == 0) {
-            Burrow burrow = new Burrow();
+            Burrow burrow = new Burrow(false); // false bestemmer hullets størrelse
             w.setTile(l, burrow);
             setHomeBurrow(burrow);
         }
