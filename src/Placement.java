@@ -18,7 +18,10 @@ public class Placement {
         this.size = size;
     }
 
-    // Generel metode som placerer ét NonBlocking objekt - kræver derfor er for-loop for flere objekter
+    /** Generel metode som placerer ét NonBlocking objekt - kræver derfor er for-loop for
+     * for flere objekter
+     * @param object fortæller metoden hvilket objekt den skal placerer
+     */
 
     public void placeNonBlocking(NonBlocking object) {
 
@@ -33,7 +36,10 @@ public class Placement {
         this.w.setTile(l, object);
     }
 
-    // Generel metode som placerer ét Blocking objekt - kræver derfor er for-loop for flere objekter
+    /** Generel metode som placerer ét Blocking objekt - kræver derfor er for-loop for
+     * flere objekter
+     * @param object fortæller metoden hvilket objekt den skal placerer
+     */
 
     public void placeBlocking(Object object) {
 

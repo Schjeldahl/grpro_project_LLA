@@ -21,6 +21,10 @@ public class Bear extends Animals{
         die(w);
     }
 
+    /** This method makes the bear able to reproduce
+     *
+     * @param w Tells the method what world it is working in
+     */
     public void mate(World w) {
         for (Location neighbour : w.getSurroundingTiles(w.getLocation(this))) {
             Set<Location> empty = w.getEmptySurroundingTiles(w.getLocation(this));
@@ -35,6 +39,9 @@ public class Bear extends Animals{
     }
 
     @Override
+    /** This method makes the bear move in the area around its home
+     *
+     */
     public void walk(World w) {
         var home = w.getLocation(this);
         Set<Location> neighbours = w.getEmptySurroundingTiles(home);
