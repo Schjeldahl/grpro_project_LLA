@@ -78,7 +78,7 @@ public class Main {
                         placement.placeNonBlocking(new Bush());
                         break;
                     case "Carcass":
-                        placement.placeNonBlocking(new Carcass(hasFungi));
+                        placement.placeNonBlocking(new Carcass(true, hasFungi));
                         break;
                     case "bear":
                         if(parts.length >= 3) {
