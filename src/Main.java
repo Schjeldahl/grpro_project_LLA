@@ -15,7 +15,7 @@ public class Main {
     public static void main(String[] args) throws FileNotFoundException{
 
         // Aflæsning af fil og oprettelse af verden med størrelse bestet af fil.
-        Scanner scanner = new Scanner(new File("inputs/week-1/t1-1a.txt"));
+        Scanner scanner = new Scanner(new File("inputs/week-2/tf2-4.txt"));
 
         int size = Integer.parseInt(scanner.nextLine().trim());
         int delay = 1000;
@@ -67,14 +67,19 @@ public class Main {
                         placement.placeNonBlocking(new Bush());
                         break;
                     case "bear":
-                        String coordinates = parts[2].replace("(", "").replace(")", "");
-                        String[] xy = coordinates.split(",");
-                        Location homeLocation = new Location(
-                                Integer.parseInt(xy[0]),
-                                Integer.parseInt(xy[1])
-                        );
-                        w.setTile(homeLocation, new Bear(homeLocation));
-                        break;
+                        if(parts.length >= 3) {
+                            String coordinates = parts[2].replace("(", "").replace(")", "");
+                            String[] xy = coordinates.split(",");
+                            Location homeLocation = new Location(
+                                    Integer.parseInt(xy[0]),
+                                    Integer.parseInt(xy[1])
+                            );
+                            w.setTile(homeLocation, new Bear(homeLocation));
+                            break;
+                        } else {
+                            placement.placeBlocking(new Bear());
+                            break;
+                        }
                     default:
                         throw new IllegalArgumentException("Ukendt type: " + type);
                 }}

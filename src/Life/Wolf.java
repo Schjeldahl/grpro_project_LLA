@@ -14,6 +14,7 @@ public class Wolf extends Animals{
         digHole(w);
         walk(w);
         eat(w);
+        die(w);
     }
 
 // Ulvene graver et hul når de bliver sat på kortet. Det bliver deres hjem.
