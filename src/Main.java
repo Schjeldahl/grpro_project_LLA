@@ -76,9 +76,6 @@ public class Main {
                             );
                             w.setTile(homeLocation, new Bear(homeLocation));
                             break;
-                        } else {
-                            placement.placeBlocking(new Bear());
-                            break;
                         }
                     default:
                         throw new IllegalArgumentException("Ukendt type: " + type);
