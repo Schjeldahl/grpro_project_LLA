@@ -67,6 +67,11 @@ public abstract class Animals implements Actor {
         energy--;
     }
 
+    final void kill(World w) {
+        energy = 0;
+        die(w);
+    }
+
 // An animal dies when it doesnt have any energy left. When an animal dies it becomes a carcass.
     public void die(World w) {
         if (energy > 0) {
@@ -106,5 +111,18 @@ public abstract class Animals implements Actor {
 
     protected boolean hasHomeBurrow(World w) {
         return homeBurrow != null && w.contains(homeBurrow) && w.isOnTile(homeBurrow);
+    }
+
+    /** This method calculates hom many steps there are from one tile to another
+     *
+     * @param a This is the starting location
+     * @param b this is the target location
+     * @return it returns the distance in steps
+     */
+    public int tileDistance(Location a, Location b) {
+        return Math.max(
+                Math.abs(a.getX() - b.getX()),
+                Math.abs(a.getY() - b.getY())
+        );
     }
 }
