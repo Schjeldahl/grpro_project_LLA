@@ -110,7 +110,6 @@ public class Bear extends Animals {
             Object object = w.getTile(location);
 
             if (object instanceof Animals animal
-                    && animal != this
                     && !(animal instanceof Bear)) {
                 int distance = tileDistance(current, location);
 
