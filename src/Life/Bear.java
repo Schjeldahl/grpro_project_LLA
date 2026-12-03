@@ -47,9 +47,7 @@ public class Bear extends Animals {
      * Den skal jage dyr der er i dens territorie, eller se efter mad (ådsler eller bær).
      */
     @Override
-    /** This method makes the bear move in the area around its home
-     *
-     */
+
     public void walk(World w) {
         Location current = w.getLocation(this);
         Set<Location> homeArea = w.getSurroundingTiles(homeLocation, 2);
@@ -60,7 +58,7 @@ public class Bear extends Animals {
         Location animalLocation = findNearestAnimal(w, homeArea, current);
 
         if (animalLocation != null) {
-            if (distance(current, animalLocation) <= 1) {
+            if (tileDistance(current, animalLocation) <= 1) {
                 attack(w, animalLocation);
             } else {
                 moveOneStepToward(w, current, animalLocation, homeArea);
@@ -114,7 +112,7 @@ public class Bear extends Animals {
             if (object instanceof Animals animal
                     && animal != this
                     && !(animal instanceof Bear)) {
-                int distance = distance(current, location);
+                int distance = tileDistance(current, location);
 
                 if (distance < nearestDistance) {
                     nearest = location;
@@ -133,7 +131,7 @@ public class Bear extends Animals {
         for (Location location : area) {
             if (w.getNonBlocking(location) instanceof Carcass carcass
                     && carcass.getEnergy() > 0) {
-                int distance = distance(current, location);
+                int distance = tileDistance(current, location);
 
                 if (distance < nearestDistance) {
                     nearest = location;
@@ -152,7 +150,7 @@ public class Bear extends Animals {
         for (Location location : area) {
             if (w.getNonBlocking(location) instanceof Bush bush
                     && bush.hasBerries()) {
-                int distance = distance(current, location);
+                int distance = tileDistance(current, location);
 
                 if (distance < nearestDistance) {
                     nearest = location;
@@ -168,10 +166,10 @@ public class Bear extends Animals {
         candidates.retainAll(homeArea);
 
         List<Location> bestMoves = new ArrayList<>();
-        int shortestDistance = distance(current, target);
+        int shortestDistance = tileDistance(current, target);
 
         for (Location candidate : candidates) {
-            int candidateDistance = distance(candidate, target);
+            int candidateDistance = tileDistance(candidate, target);
 
             if (candidateDistance < shortestDistance) {
                 bestMoves.clear();
@@ -186,12 +184,6 @@ public class Bear extends Animals {
         }
     }
 
-    private int distance(Location a, Location b) {
-        return Math.max(
-                Math.abs(a.getX() - b.getX()),
-                Math.abs(a.getY() - b.getY())
-        );
-    }
 
 
     //Bjørnen kan spise bær eller ådsler

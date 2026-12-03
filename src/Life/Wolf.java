@@ -2,7 +2,6 @@ package Life;
 import itumulator.world.World;
 import itumulator.world.Location;
 
-
 public class Wolf extends Animals{
     public Wolf(){
 
@@ -12,7 +11,9 @@ public class Wolf extends Animals{
     @Override
     public void act(World w){
         digHole(w);
-        walk(w);
+        if (!hunt(w)) {
+            walk(w);
+        }
         eat(w);
         die(w);
     }
@@ -51,6 +52,41 @@ public void digHole(World w) {
             }
 
         }
+    }
+    public boolean hunt(World w) {
+        Location position = w.getLocation(this);
+        Location target = null;
+        Rabbit prey = null;
+        int nearestDistance = Integer.MAX_VALUE;
+
+        for (Location tile : w.getSurroundingTiles(position, 2)) {
+            if (w.getTile(tile) instanceof Rabbit rabbit) {
+                int distance = tileDistance(position, tile);
+                if (distance < nearestDistance) {
+                    nearestDistance = distance;
+                    target = tile;
+                    prey = rabbit;
+                }
+            }
+        }
+
+        if (prey == null) {
+            return false;
+        }
+        if (nearestDistance == 1) {
+            prey.kill(w);
+            gainEnergy(3);
+            return true;
+        }
+
+        for (Location step : w.getEmptySurroundingTiles(position)) {
+            if (tileDistance(step, target) < nearestDistance) {
+                w.move(this, step);
+                gainEnergy(-1);
+                return true;
+            }
+        }
+        return false;
     }
 
 }
