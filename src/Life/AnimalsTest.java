@@ -7,6 +7,11 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class AnimalsTest {
+
+    /**
+     * Se krav i de andre testmapper
+     */
+
     @Test
     void AnimalsDieAfterTheyRunOutOfEnergy() {
         World w = new World(1);
