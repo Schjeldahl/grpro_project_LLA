@@ -8,8 +8,8 @@ import java.util.List;
 public class Rabbit extends Animals {
 
 
-    public Rabbit(int Age, int Energy, Burrow HomeBurrow) {
-        super(Age, Energy, HomeBurrow);
+    public Rabbit(int age, int energy, Burrow homeBurrow) {
+        super(age, energy, homeBurrow);
     }
 
     @Override
@@ -41,6 +41,10 @@ public class Rabbit extends Animals {
         die(w);
     }
 
+    /** This makes the rabbit able to eat grass and gives the rabbit energy depending on how
+     * old it is
+     * @param w This parameter tells the method what world it is working in
+     */
     public void eatGrass(World w) {
         if (w.getNonBlocking(w.getLocation(this)) instanceof Grass grass) {
             w.delete(grass);
@@ -54,7 +58,10 @@ public class Rabbit extends Animals {
         }
     }
 
-
+    /** This method makes the rabbit that does not have a home randomly dig one or
+     * if it is night it finds a random one and makes that its home
+     * @param w This parameter tells the method what world it is working in
+     */
     private void findOrDigHomeBurrow(World w) {
         if (hasHomeBurrow(w)) {
             return;
@@ -75,18 +82,23 @@ public class Rabbit extends Animals {
             return;
         }
 
+        // Dig hole
         Location l = w.getLocation(this);
         Object ground = w.getNonBlocking(l);
 
         if (ground instanceof Burrow burrow) {
             setHomeBurrow(burrow);
         } else if (ground == null && r.nextInt(10) == 0) {
-            Burrow burrow = new Burrow();
+            Burrow burrow = new Burrow(false); // false bestemmer hullets størrelse
             w.setTile(l, burrow);
             setHomeBurrow(burrow);
         }
     }
 
+    /** This method makes the rabbit go teleport to its home when it is night
+     *
+     * @param w This parameter tells the method what world it is working in
+     */
     private void goHome(World w) {
         if (!hasHomeBurrow(w)) {
             return;
@@ -100,6 +112,11 @@ public class Rabbit extends Animals {
             w.remove(this);
         }
     }
+
+    /** This method makes the rabbit able to reproduce with a 10% chance
+     *
+     * @param w This parameter tells the method what world it is working in
+     */
     public void mate(World w) {
         Location position = w.getLocation(this);
         List<Location> available = new ArrayList<>(
