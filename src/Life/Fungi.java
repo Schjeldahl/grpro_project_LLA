@@ -13,7 +13,6 @@ import java.util.*;
 
 public class Fungi implements Actor, NonBlocking, DynamicDisplayInformationProvider {
 
-
     private final boolean isABigAnimal;
     private int age = 0;
 
@@ -27,21 +26,23 @@ public class Fungi implements Actor, NonBlocking, DynamicDisplayInformationProvi
         age();
         die(w);
     }
-
-    // Fungi spreads to tiles up to 2 radius away if there is a carcass.
+    /**
+     * Spreder om natten sporer til ådsler inden for to felter.
+     * Når et nyt ådsel inficeres, starter svampens levetid forfra.
+     */
     public void grow(World w) {
-        if(!w.isNight()) {
+        if (!w.isNight()) {
             return;
         }
         Location currentLocation = w.getLocation(this);
+        Set<Location> neighbours = w.getSurroundingTiles(currentLocation, 2);
 
-            Set<Location> neighbours = w.getSurroundingTiles(currentLocation, 2);
-
-            for (Location location : neighbours)
-                if (w.getTile(location) instanceof Carcass carcass && !carcass.hasFungi()) {
-                    carcass.growFungi();
+        for (Location location : neighbours) {
+            if (w.getNonBlocking(location) instanceof Carcass carcass && !carcass.hasFungi()) {
+                carcass.growFungi();
+                age = 0;
             }
-
+        }
     }
 
     public boolean isABigAnimal() {
@@ -52,6 +53,7 @@ public void age() {
     age++;
 }
 
+/** Fjerner svampen, når dens levetid udløber, og efterlader græs på feltet. */
 public void die(World w) {
     Location currentLocation = w.getLocation(this);
 

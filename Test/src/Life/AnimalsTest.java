@@ -35,5 +35,17 @@ public class AnimalsTest {
 
         assertFalse(w.contains(animal));
     }
+    @Test
+    void infectedAnimalLeavesACarcassWithFungus() {
+        World world = new World(1);
+        Location tile = new Location(0, 0);
+        Rabbit rabbit = new Rabbit(0, 10, null);
+        rabbit.infectWithCordyceps();
+        world.setTile(tile, rabbit);
 
+        rabbit.kill(world);
+
+        Carcass carcass = assertInstanceOf(Carcass.class, world.getNonBlocking(tile));
+        assertTrue(carcass.hasFungi());
+    }
 }

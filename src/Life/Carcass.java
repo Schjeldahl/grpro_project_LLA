@@ -33,10 +33,12 @@ public class Carcass implements Actor, NonBlocking, DynamicDisplayInformationPro
     age();
     decompose(w);
     }
-
-
+    /** Øger ådslets alder. Ådsler med svamp ældes dobbelt så hurtigt. */
     public void age() {
         age++;
+        if (hasFungi) {
+            age++;
+        }
     }
 
 
@@ -57,6 +59,10 @@ public class Carcass implements Actor, NonBlocking, DynamicDisplayInformationPro
     }
 
     // Decomposed carcass can grow fungi if there already is fungus in the body. true / false decides the size of the fungi
+    /**
+     * Fjerner ådslet, når det er nedbrudt eller spist op.
+     * Et nedbrudt, inficeret ådsel med kød tilbage efterlader en svamp.
+     */
     public void decompose(World w) {
         if (age > 6 || energy <= 0) {
             Location location = w.getLocation(this);

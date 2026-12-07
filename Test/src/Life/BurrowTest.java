@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+
 public class BurrowTest {
 
     /**
@@ -16,6 +17,19 @@ public class BurrowTest {
      * ’bygger’ selv deres huler. Møder en ulv en ulv fra en anden flok, kæmper de mod
      * hinanden.(se også WolfTest)
      */
-    @Test
 
+    // K1-3b
+    @Test
+    void anAnimalCanStandOnAnUndamagedRabbitBurrow() {
+        World world = new World(1);
+        Location tile = new Location(0, 0);
+        Burrow burrow = new Burrow(false);
+        Rabbit rabbit = new Rabbit(0, 10, null);
+        world.setTile(tile, burrow);
+
+        world.setTile(tile, rabbit);
+
+        assertSame(rabbit, world.getTile(tile));
+        assertSame(burrow, world.getNonBlocking(tile));
+    }
 }

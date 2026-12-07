@@ -12,6 +12,17 @@ public abstract class Animals implements Actor {
     private int age;
     private int energy;
     private Burrow homeBurrow;
+    private boolean hasCordyceps;
+
+    /** Inficerer dyret, så det efterlader et ådsel med svamp, når det dør. */
+    public void infectWithCordyceps() {
+        hasCordyceps = true;
+    }
+
+    /** Angiver, om dyret er inficeret med cordyceps. */
+    public boolean hasCordyceps() {
+        return hasCordyceps;
+    }
 
     Animals(int age, int energy, Burrow homeBurrow) {
         this.age = age;
@@ -86,11 +97,7 @@ public abstract class Animals implements Actor {
                 Object object = w.getNonBlocking(location);
                 w.delete(object);
             }
-            if (bigCarcass) { // true / false decides the size of the fungi
-                w.setTile(location, new Carcass(true, false));
-            } else {
-                w.setTile(location, new Carcass(false, false));
-            }
+            w.setTile(location, new Carcass(bigCarcass, hasCordyceps));
     }
 
     protected int getAge() {

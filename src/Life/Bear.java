@@ -86,7 +86,7 @@ public class Bear extends Animals {
             possibleMoves.retainAll(homeArea);
 
             if (!possibleMoves.isEmpty()) {
-                List<Location> possibleMovesList = new ArrayList<>(homeArea);
+                List<Location> possibleMovesList = new ArrayList<>(possibleMoves);
                 Location next = possibleMovesList.get(r.nextInt(possibleMovesList.size()));
                 w.move(this, next);
             }
@@ -98,24 +98,28 @@ public class Bear extends Animals {
         Object object = w.getTile(animalLocation);
 
         if (object instanceof Animals animal && !(animal instanceof Bear)) {
+            animal.gainEnergy(-5);
             animal.die(w);
         }
     }
 
-   public Location findNearestAnimal(World w, Set<Location> area, Location current) {
+    /** Prioriterer ulve i territoriet og vælger det nærmeste bytte af samme type. */
+    public Location findNearestAnimal(World w, Set<Location> area, Location current) {
         Location nearest = null;
         int nearestDistance = Integer.MAX_VALUE;
+        boolean foundWolf = false;
 
         for (Location location : area) {
             Object object = w.getTile(location);
 
-            if (object instanceof Animals animal
-                    && !(animal instanceof Bear)) {
+            if (object instanceof Animals animal && !(animal instanceof Bear)) {
+                boolean isWolf = animal instanceof Wolf;
                 int distance = tileDistance(current, location);
 
-                if (distance < nearestDistance) {
+                if ((isWolf && !foundWolf) || (isWolf == foundWolf && distance < nearestDistance)) {
                     nearest = location;
                     nearestDistance = distance;
+                    foundWolf = isWolf;
                 }
             }
         }

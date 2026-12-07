@@ -6,7 +6,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Rabbit extends Animals {
-
+    public static final int STARTING_ENERGY = 12;
+    private static final int BREEDING_CHANCE_PERCENT = 20;
+    private static final int BREEDING_INTERVAL = 2;
+    private int nextBreedingAge = BREEDING_INTERVAL;
 
     public Rabbit(int age, int energy, Burrow homeBurrow) {
         super(age, energy, homeBurrow);
@@ -30,8 +33,7 @@ public class Rabbit extends Animals {
             }
         }
 
-        walk(w);
-        eatGrass(w);
+        forage(w);
 
         if (w.isDay()) {
             findOrDigHomeBurrow(w);
@@ -39,6 +41,26 @@ public class Rabbit extends Animals {
 
         mate(w);
         die(w);
+    }
+
+    /** Spiser på det nuværende felt eller går mod græs på et ledigt nabofelt. */
+    private void forage(World w) {
+        Location position = w.getLocation(this);
+        if (w.getNonBlocking(position) instanceof Grass) {
+            gainEnergy(-1);
+            eatGrass(w);
+            return;
+        }
+
+        for (Location tile : w.getEmptySurroundingTiles(position)) {
+            if (w.getNonBlocking(tile) instanceof Grass) {
+                w.move(this, tile);
+                gainEnergy(-1);
+                eatGrass(w);
+                return;
+            }
+        }
+        walk(w);
     }
 
     /** This makes the rabbit able to eat grass and gives the rabbit energy depending on how
@@ -49,11 +71,11 @@ public class Rabbit extends Animals {
         if (w.getNonBlocking(w.getLocation(this)) instanceof Grass grass) {
             w.delete(grass);
             if (getAge() <= 3) {
-                gainEnergy(3);
+                gainEnergy(4);
             } else if (getAge() <= 6) {
-                gainEnergy(2);
+                gainEnergy(3);
             } else {
-                gainEnergy(1);
+                gainEnergy(2);
             }
         }
     }
@@ -113,11 +135,11 @@ public class Rabbit extends Animals {
         }
     }
 
-    /** This method makes the rabbit able to reproduce with a 10% chance
-     *
-     * @param w This parameter tells the method what world it is working in
-     */
+    /** To voksne nabokaniner kan få en unge og holder derefter en pause. */
     public void mate(World w) {
+        if (getAge() < nextBreedingAge) {
+            return;
+        }
         Location position = w.getLocation(this);
         List<Location> available = new ArrayList<>(
                 w.getEmptySurroundingTiles(position));
@@ -127,10 +149,12 @@ public class Rabbit extends Animals {
         }
 
         for (Location neighbour : w.getSurroundingTiles(position)) {
-            if (w.getTile(neighbour) instanceof Rabbit) {
-                if (r.nextInt(10) == 0) {
+            if (w.getTile(neighbour) instanceof Rabbit partner && partner.getAge() >= partner.nextBreedingAge) {
+                if (r.nextInt(100) < BREEDING_CHANCE_PERCENT) {
                     Location birthTile = available.get(r.nextInt(available.size()));
-                    w.setTile(birthTile, new Rabbit(0, 10, null));
+                    w.setTile(birthTile, new Rabbit(0, STARTING_ENERGY, null));
+                    nextBreedingAge = getAge() + BREEDING_INTERVAL;
+                    partner.nextBreedingAge = partner.getAge() + BREEDING_INTERVAL;
                 }
                 return;
             }

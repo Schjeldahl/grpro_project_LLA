@@ -12,88 +12,17 @@ import java.io.FileNotFoundException;
 
 public class Main {
 
+    /** Starter simuleringen med standardfilen eller filen angivet i første programargument. */
     public static void main(String[] args) throws FileNotFoundException{
 
-        // Aflæsning af fil og oprettelse af verden med størrelse bestet af fil.
-        Scanner scanner = new Scanner(new File("inputs/week-2/tf2-4.txt"));
-
-        int size = Integer.parseInt(scanner.nextLine().trim());
         int delay = 1000;
         int display_size = 1000;
-        Random r = new Random();
-        Program p = new Program(size, display_size, delay);
-        World w = p.getWorld();
-        Placement placement = new Placement(w, size);
-
-        //Indlæsning og placering af objekter (se evt. Placement.java)
-        //Scanneren læser næste linje i filen og opdeler den i typen af dyr/organisme og hvor mange der er, og om der følger koordinater med
-        while (scanner.hasNextLine()) {
-            String line = scanner.nextLine();
-
-            if (line.isEmpty()) {
-                continue;
-            }
-
-            String[] parts = line.trim().split("\s+");
-            String type = parts[0];
-            String amountText = null;
-            boolean hasFungi = false;
-
-            if(type.equals("Carcass") && parts.length >= 3) {
-                if(parts[1].equals("fungi")) {
-                    amountText = parts[2];
-                    hasFungi = true;
-                }
-            } else {
-                amountText = parts[1];
-            }
-
-            int amount;
-
-            if (amountText.contains("-")) {
-                String[] bounds = amountText.split("-");
-                int min = Integer.parseInt(bounds[0]);
-                int max = Integer.parseInt(bounds[1]);
-                amount = min + r.nextInt(max - min + 1);
-            } else {
-                amount = Integer.parseInt(amountText);
-            }
-
-
-            for (int i = 0; i < amount; i++) {
-                switch (type) {
-                    case "grass":
-                        placement.placeNonBlocking(new Grass());
-                        break;
-                    case "rabbit":
-                        placement.placeBlocking(new Rabbit(0, 6, null));
-                        break;
-                    case "burrow":
-                        placement.placeNonBlocking(new Burrow(false));
-                        break;
-                    case "wolf":
-                        placement.placeBlocking(new Wolf());
-                        break;
-                    case "berry":
-                        placement.placeNonBlocking(new Bush());
-                        break;
-                    case "Carcass":
-                        placement.placeNonBlocking(new Carcass(true, hasFungi));
-                        break;
-                    case "bear":
-                        if(parts.length >= 3) {
-                            String coordinates = parts[2].replace("(", "").replace(")", "");
-                            String[] xy = coordinates.split(",");
-                            Location homeLocation = new Location(
-                                    Integer.parseInt(xy[0]),
-                                    Integer.parseInt(xy[1])
-                            );
-                            w.setTile(homeLocation, new Bear(homeLocation));
-                            break;
-                        }
-                    default:
-                        throw new IllegalArgumentException("Ukendt type: " + type);
-                }}
+        Program p;
+        String inputPath = args.length == 0 ? "inputs/week-3/tf3-3ab.txt" : args[0];
+        try (Scanner scanner = new Scanner(new File(inputPath))) {
+            int size = Integer.parseInt(scanner.nextLine().trim());
+            p = new Program(size, display_size, delay);
+            loadEntities(scanner, p.getWorld());
         }
 
         // Her bestemmes der hvordan de forskelloige dyr og planter skal se ud. De skal vises med billede eller med back-up-farve
@@ -113,5 +42,103 @@ public class Main {
             p.simulate();
         }
 
+    }
+
+    /**
+     * Læser linjerne efter kortstørrelsen og placerer objekterne i verdenen.
+     * Typenavne kan skrives med store og små bogstaver. Bjørne med faste
+     * koordinater placeres først, så tilfældige placeringer ikke optager deres felter.
+     * Hver ulvelinje opretter sin egen flok. Linjer med {@code cordyceps}
+     * angiver værtsdyret før antallet.
+     */
+    static void loadEntities(Scanner scanner, World w) {
+        Placement placement = new Placement(w, w.getSize());
+        Random r = new Random();
+
+        List<String[]> fixedBears = new ArrayList<>();
+        List<String[]> randomPlacements = new ArrayList<>();
+        while (scanner.hasNextLine()) {
+            String line = scanner.nextLine().trim();
+
+            if (line.isEmpty()) {
+                continue;
+            }
+            String[] parts = line.split("\\s+", 3);
+            if (parts.length == 3 && parts[0].equalsIgnoreCase("bear")) {
+                fixedBears.add(parts);
+            } else {
+                randomPlacements.add(parts);
+            }
+        }
+
+        fixedBears.addAll(randomPlacements);
+        for (String[] parts : fixedBears) {
+            String type = parts[0].toLowerCase(Locale.ROOT);
+            boolean hasCordyceps = type.equals("cordyceps");
+            if (hasCordyceps) {
+                type = parts[1].toLowerCase(Locale.ROOT);
+                if (!type.equals("rabbit") && !type.equals("wolf")) {
+                    throw new IllegalArgumentException("Ukendt værtsdyr: " + type);
+                }
+            }
+            boolean hasFungi = type.equals("carcass") && parts[1].equalsIgnoreCase("fungi");
+            String amountText = parts[hasFungi || hasCordyceps ? 2 : 1];
+
+            int amount;
+
+            if (amountText.contains("-")) {
+                String[] bounds = amountText.split("-");
+                int min = Integer.parseInt(bounds[0]);
+                int max = Integer.parseInt(bounds[1]);
+                amount = min + r.nextInt(max - min + 1);
+            } else {
+                amount = Integer.parseInt(amountText);
+            }
+            Wolf.Pack pack = type.equals("wolf") ? new Wolf.Pack() : null;
+            for (int i = 0; i < amount; i++) {
+                switch (type) {
+                    case "grass":
+                        placement.placeNonBlocking(new Grass());
+                        break;
+                    case "rabbit":
+                        Rabbit rabbit = new Rabbit(0, Rabbit.STARTING_ENERGY, null);
+                        if (hasCordyceps) {
+                            rabbit.infectWithCordyceps();
+                        }
+                        placement.placeBlocking(rabbit);
+                        break;
+                    case "burrow":
+                        placement.placeNonBlocking(new Burrow(false));
+                        break;
+                    case "wolf":
+                        Wolf wolf = new Wolf(pack);
+                        if (hasCordyceps) {
+                            wolf.infectWithCordyceps();
+                        }
+                        placement.placeBlocking(wolf);
+                        break;
+                    case "berry":
+                        placement.placeNonBlocking(new Bush());
+                        break;
+                    case "carcass":
+                        placement.placeNonBlocking(new Carcass(true, hasFungi));
+                        break;
+                    case "bear":
+                        if(parts.length >= 3) {
+                            String coordinates = parts[2].replace("(", "").replace(")", "");
+                            String[] xy = coordinates.split(",");
+                            Location homeLocation = new Location(
+                                    Integer.parseInt(xy[0].trim()),
+                                    Integer.parseInt(xy[1].trim())
+                            );
+                            w.setTile(homeLocation, new Bear(homeLocation));
+                        } else {
+                            placement.placeBlocking(Bear::new);
+                        }
+                        break;
+                    default:
+                        throw new IllegalArgumentException("Ukendt type: " + type);
+                }}
+        }
     }
 }
