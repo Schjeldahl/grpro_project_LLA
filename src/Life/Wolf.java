@@ -23,7 +23,7 @@ public class Wolf extends Animals{
 
     /** Opretter en ulv, der tilhører den angivne flok. */
     public Wolf(Pack pack) {
-        super(0, 100, null);
+        super(0, 40, null);
         this.pack = pack;
     }
     @Override
@@ -40,6 +40,8 @@ public class Wolf extends Animals{
         if (!position.equals(w.getLocation(this))) {
             previousTile = position;
         }
+        walk(w);
+        age();
         die(w);
     }
     /**

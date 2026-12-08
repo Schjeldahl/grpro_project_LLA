@@ -101,7 +101,7 @@ public class Main {
                         placement.placeNonBlocking(new Grass());
                         break;
                     case "rabbit":
-                        Rabbit rabbit = new Rabbit(0, Rabbit.STARTING_ENERGY, null);
+                        Rabbit rabbit = new Rabbit();
                         if (hasCordyceps) {
                             rabbit.infectWithCordyceps();
                         }

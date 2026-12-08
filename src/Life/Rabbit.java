@@ -6,13 +6,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Rabbit extends Animals {
-    public static final int STARTING_ENERGY = 12;
+    public static final int STARTING_ENERGY = 20;
     private static final int BREEDING_CHANCE_PERCENT = 20;
     private static final int BREEDING_INTERVAL = 2;
     private int nextBreedingAge = BREEDING_INTERVAL;
 
-    public Rabbit(int age, int energy, Burrow homeBurrow) {
-        super(age, energy, homeBurrow);
+    public Rabbit() {
+        super(0, 4, null);
     }
 
     @Override
@@ -152,7 +152,7 @@ public class Rabbit extends Animals {
             if (w.getTile(neighbour) instanceof Rabbit partner && partner.getAge() >= partner.nextBreedingAge) {
                 if (r.nextInt(100) < BREEDING_CHANCE_PERCENT) {
                     Location birthTile = available.get(r.nextInt(available.size()));
-                    w.setTile(birthTile, new Rabbit(0, STARTING_ENERGY, null));
+                    w.setTile(birthTile, new Rabbit());
                     nextBreedingAge = getAge() + BREEDING_INTERVAL;
                     partner.nextBreedingAge = partner.getAge() + BREEDING_INTERVAL;
                 }
