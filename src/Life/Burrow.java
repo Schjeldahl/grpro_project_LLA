@@ -31,6 +31,10 @@ public class Burrow implements Actor, NonBlocking, DynamicDisplayInformationProv
             return new DisplayInformation(Color.blue, "hole-small");
         }
     }
+
+    public boolean isMadeByBigAnimal() {
+        return madeByBigAnimal;
+    }
 }
 
 

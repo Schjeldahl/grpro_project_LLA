@@ -93,11 +93,21 @@ public abstract class Animals implements Actor {
         boolean bigCarcass = !(this instanceof Rabbit);
         w.delete(this);
 
-            if (w.containsNonBlocking(location)) {
-                Object object = w.getNonBlocking(location);
-                w.delete(object);
+        Object ground = w.getNonBlocking(location);
+
+        if(ground instanceof Burrow) {
+            for(Location nearby : w.getSurroundingTiles(location)) {
+                if(!w.containsNonBlocking(nearby)) {
+                    w.setTile(nearby, new Carcass(bigCarcass, hasCordyceps));
+                    return;
+                }
             }
-            w.setTile(location, new Carcass(bigCarcass, hasCordyceps));
+            return;
+        }
+        if(ground != null) {
+            w.delete(ground);
+        }
+        w.setTile(location, new Carcass(bigCarcass, hasCordyceps));
     }
 
     protected int getAge() {

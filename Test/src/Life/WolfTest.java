@@ -221,7 +221,7 @@ public class WolfTest {
     }
 
     @Test
-    void packMateCanReplaceADenDestroyedByADeathOnItsTile() {
+    void packKeepsItsDenWhenWolfDiesOnEntrance() {
         World world = new World(3);
         Location entrance = new Location(0, 0);
         Location otherTile = new Location(1, 0);
@@ -236,9 +236,12 @@ public class WolfTest {
 
         packMate.digHole(world);
 
-        assertFalse(world.contains(originalDen));
-        Burrow replacement = assertInstanceOf(Burrow.class, world.getNonBlocking(otherTile));
-        assertSame(replacement, packMate.getHomeBurrow());
+        assertFalse(world.contains(digger));
+        assertSame(originalDen, world.getNonBlocking(entrance));
+        assertSame(originalDen, packMate.getHomeBurrow());
+
+        assertTrue(world.getSurroundingTiles(entrance).stream().anyMatch(tile -> world.getNonBlocking(tile) instanceof Carcass));
+
     }
 
     @Test

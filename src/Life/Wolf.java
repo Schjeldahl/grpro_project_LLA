@@ -28,6 +28,7 @@ public class Wolf extends Animals{
     }
     @Override
     public void act(World w) {
+        age();
         digHole(w);
         Location position = w.getLocation(this);
         if (!fightRival(w)) {
@@ -68,13 +69,15 @@ public class Wolf extends Animals{
     public void eat(World w) {
         if (w.getNonBlocking(w.getLocation(this)) instanceof Carcass carcass) {
 
-            int maxMeal = 0;
+            int maxMeal;
 
 
             if (getAge() <= 6) {
                 maxMeal = 3;
             } else if (getAge() <= 10) {
                 maxMeal = 2;
+            } else {
+                maxMeal = 1;
             }
 
             // Ulven kan ikke spise mere energi end ådslet har. Herefter får ulven energi og ådslet mister energi.

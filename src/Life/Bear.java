@@ -18,6 +18,7 @@ public class Bear extends Animals {
     @Override
     public void act(World w) {
         walk(w);
+        gainEnergy(-1);
         age();
         mate(w);
         eat(w);
@@ -91,7 +92,6 @@ public class Bear extends Animals {
                 w.move(this, next);
             }
         }
-        gainEnergy(-1);
     }
 
     public void attack(World w, Location animalLocation) {
