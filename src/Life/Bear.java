@@ -11,7 +11,7 @@ public class Bear extends Animals {
 
 
     public Bear(Location homeLocation) {
-        super(0, 100, null);
+        super(0, 50, null);
         this.homeLocation = homeLocation;
     }
 
@@ -195,7 +195,12 @@ public class Bear extends Animals {
         // Spis bær
         if (w.getNonBlocking(w.getLocation(this)) instanceof Bush bush && bush.hasBerries()) {
                 bush.eatenBerries();
+            if (getAge() < 10) {
+                gainEnergy(3);
+            } else if (getAge() >= 10) {
                 gainEnergy(2);
+            }
+
         }
 
 

@@ -110,9 +110,6 @@ public abstract class Animals implements Actor {
         w.setTile(location, new Carcass(bigCarcass, hasCordyceps));
     }
 
-    protected int getAge() {
-        return age;
-    }
 
     protected void gainEnergy(int amount) {
         energy += amount;
@@ -120,6 +117,10 @@ public abstract class Animals implements Actor {
 
     protected Burrow getHomeBurrow() {
         return homeBurrow;
+    }
+
+    protected int getAge() {
+        return age;
     }
 
     protected void setHomeBurrow(Burrow burrow) {
