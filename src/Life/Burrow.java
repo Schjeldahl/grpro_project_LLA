@@ -22,7 +22,10 @@ public class Burrow implements Actor, NonBlocking, DynamicDisplayInformationProv
 
     }
 
-    // Ændrer billedet(størrelsen) af hullet afhængigt af hvem der har lavet det.
+    /** Ændrer billedet(størrelsen) af hullet afhængigt af hvem der har lavet det.
+     *
+     * @return om det er et lille eller stort hul
+     */
     @Override
     public DisplayInformation getInformation() {
         if (madeByBigAnimal) {
@@ -32,6 +35,10 @@ public class Burrow implements Actor, NonBlocking, DynamicDisplayInformationProv
         }
     }
 
+    /** En metode der fortæller om hullet er lavet af et stort dyr
+     *
+     * @return madeByBigAnimal
+     */
     public boolean isMadeByBigAnimal() {
         return madeByBigAnimal;
     }

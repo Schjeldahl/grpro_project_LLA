@@ -26,10 +26,13 @@ public class Fungi implements Actor, NonBlocking, DynamicDisplayInformationProvi
         age();
         die(w);
     }
-    /**
-     * Spreder om natten sporer til ådsler inden for to felter.
+
+    /** Spreder om natten sporer til ådsler inden for to felter.
      * Når et nyt ådsel inficeres, starter svampens levetid forfra.
+     *
+     * @param w Hvilken verden metoden arbejder i
      */
+
     public void grow(World w) {
         if (!w.isNight()) {
             return;
@@ -45,16 +48,24 @@ public class Fungi implements Actor, NonBlocking, DynamicDisplayInformationProvi
         }
     }
 
+
     public boolean isABigAnimal() {
         return isABigAnimal;
     }
 
-public void age() {
-    age++;
-}
+    /** øger alderen af svampen
+     *
+      */
+    public void age() {
+        age++;
+    }
 
-/** Fjerner svampen, når dens levetid udløber, og efterlader græs på feltet. */
-public void die(World w) {
+
+    /** Fjerner svampen, når dens levetid udløber, og efterlader græs på feltet.
+     *
+     * @param w Hvilken verden metoden arbejder i
+     */
+    public void die(World w) {
     Location currentLocation = w.getLocation(this);
 
     if (isABigAnimal() && age > 10) {
@@ -67,7 +78,10 @@ public void die(World w) {
 }
 
 
-    // Ændrer billedet(størrelsen) af svampen afhængigt af størrelsen på dyret der er dødt.
+    /** Ændrer billedet(størrelsen) af svampen afhængigt af størrelsen på dyret der er dødt.
+     *
+     * @return den rigtige display information
+     */
     @Override
     public DisplayInformation getInformation() {
         if (isABigAnimal) {

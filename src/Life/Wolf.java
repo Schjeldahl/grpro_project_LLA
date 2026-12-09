@@ -7,13 +7,15 @@ import java.util.List;
 
 public class Wolf extends Animals{
 
-    /** Samler de ulve, der deler én hule. Flokken er uafhængig af den ulv, der graver den. */
+    /** Samler de ulve, der deler én hule. Flokken er uafhængig af den ulv, der graver den.
+     *
+     */
     public static class Pack {
         private Burrow den;
     }
 
-    private static final int HUNT_RADIUS = 3;
-    private static final int PACK_RADIUS = 2;
+    private static final int HUNT_RADIUS = 5;
+    private static final int PACK_RADIUS = 4;
     private final Pack pack;
     private Location previousTile;
 
@@ -21,7 +23,10 @@ public class Wolf extends Animals{
         this(new Pack());
     }
 
-    /** Opretter en ulv, der tilhører den angivne flok. */
+    /** Opretter en ulv, der tilhører den angivne flok.
+     *
+     * @param pack den pack den tilhøre
+     */
     public Wolf(Pack pack) {
         super(0, 40, null);
         this.pack = pack;
@@ -45,10 +50,12 @@ public class Wolf extends Animals{
         age();
         die(w);
     }
-    /**
-     * Tilknytter ulven flokkens hule. Hvis flokken mangler en hule,
+
+    /** Tilknytter ulven flokkens hule. Hvis flokken mangler en hule,
      * graver ulven én, når feltets ikke-blokerende plads er fri.
+     * @param w Hvilken verden metoden arbejder i
      */
+
     public void digHole(World w) {
         if (pack.den != null && w.contains(pack.den) && w.isOnTile(pack.den)) {
             setHomeBurrow(pack.den);
@@ -68,6 +75,10 @@ public class Wolf extends Animals{
         setHomeBurrow(burrow);
     }
 
+    /** En metode der giver ulven energy efter hvor gammle de er og hvor meget energy carcasset har
+     *
+     * @param w Hvilken verden metoden arbejder i
+     */
     public void eat(World w) {
         if (w.getNonBlocking(w.getLocation(this)) instanceof Carcass carcass) {
 
@@ -92,9 +103,13 @@ public class Wolf extends Animals{
 
         }
     }
-    /**
-     * Opsøger den nærmeste kanin inden for tre felter og dræber den,
+
+    /** Opsøger den nærmeste kanin inden for tre felter og dræber den,
      * hvis den står på et nabofelt. Returnerer {@code true} ved bevægelse eller drab.
+     *
+     * @param w Hvilken verden metoden arbejder i
+     * @return false hvis der ikke er prey, true hvis den er ved siden af prey, ellers rykker
+     * den tættere på
      */
     public boolean hunt(World w) {
         Location position = w.getLocation(this);
@@ -123,6 +138,12 @@ public class Wolf extends Animals{
 
         return moveToward(w, target);
     }
+
+    /** en metode der får ulve til at opsøge ådsler
+     *
+     * @param w Hvilken verden metoden arbejder i
+     * @return target og rykker mod target
+     */
     private boolean seekCarcass(World w) {
         Location position = w.getLocation(this);
         Location target = null;
@@ -138,6 +159,12 @@ public class Wolf extends Animals{
         }
         return target != null && moveToward(w, target);
     }
+
+    /** en metode der gør at forskellige wolf packs kan slås
+     *
+     * @param w Hvilken verden metoden arbejder i
+     * @return true hvis der er en ulv at slås med, og false hvis der ikke er
+     */
     private boolean fightRival(World w) {
         for (Location tile : w.getSurroundingTiles(w.getLocation(this))) {
             if (w.getTile(tile) instanceof Wolf rival && rival.pack != pack) {
@@ -148,6 +175,14 @@ public class Wolf extends Animals{
         }
         return false;
     }
+
+    /** en metode der sørger for at ulve bliver med deres flok og ikke
+     * vandre for langt væk og sørger for de er ved deres den når de reproducere
+     *
+     * @param w Hvilken verden metoden arbejder i
+     * @return false hvis der ikke skal ske noget, rykker mod pack hvis den er for langt væk
+     * og true hvis den bare patroljere
+     */
     private boolean stayWithPack(World w) {
         Location position = w.getLocation(this);
         Location closest = null;
@@ -192,6 +227,13 @@ public class Wolf extends Animals{
         gainEnergy(-1);
         return true;
     }
+
+
+    /** En metode der gør at ulve kan reproducere
+     *
+     * @param w Hvilken verden metoden arbejder i
+     * @param den ulvens home
+     */
     private void reproduceAtDen(World w, Location den) {
         if (r.nextInt(10) == 0) {
             for (Location tile : w.getEmptySurroundingTiles(den)) {
@@ -200,6 +242,13 @@ public class Wolf extends Animals{
             }
         }
     }
+
+    /** en metode der gør at ulve kan rykke sig et skridt ad gangen mod deres target
+     *
+     * @param w Hvilken verden metoden arbejder i
+     * @param target der hvor ulven vil hen
+     * @return true hvis den kan rykke tættere, false hvis den ikke kan
+     */
     private boolean moveToward(World w, Location target) {
         Location position = w.getLocation(this);
         int distance = tileDistance(position, target);

@@ -14,15 +14,21 @@ public abstract class Animals implements Actor {
     private Burrow homeBurrow;
     private boolean hasCordyceps;
 
-    /** Inficerer dyret, så det efterlader et ådsel med svamp, når det dør. */
+    /** Inficerer dyret, så det efterlader et ådsel med svamp, når det dør.
+     *
+     */
     public void infectWithCordyceps() {
         hasCordyceps = true;
     }
 
-    /** Angiver, om dyret er inficeret med cordyceps. */
+    /** Angiver, om dyret er inficeret med cordyceps.
+     *
+     * @return om det har cordyceps
+     */
     public boolean hasCordyceps() {
         return hasCordyceps;
     }
+
 
     Animals(int age, int energy, Burrow homeBurrow) {
         this.age = age;
@@ -41,6 +47,10 @@ public abstract class Animals implements Actor {
         die(w);
     }
 
+    /** dette vækker dyrene når det bliver dag og sætter dem på et tomt felt
+     * så de ikke blokkere de andre dyr i hulen
+     * @param w hvilken verden metoden arbejder i
+     */
     public void wakeUp(World w) {
         if (!w.isOnTile(this)) {
             if (w.isNight()) {
@@ -62,12 +72,17 @@ public abstract class Animals implements Actor {
     }
 
 
-
+    /** denne øger dyrenes alder
+     *
+     */
     public void age() {
         age++;
     }
 
-
+    /** giver dyrene mulighed for at gå
+     *
+     * @param w hvilken verden metoden arbejder i
+     */
     public void walk(World w) {
         Set<Location> neighbours = w.getEmptySurroundingTiles(w.getLocation(this));
         List<Location> list = new ArrayList<>(neighbours);
@@ -78,12 +93,20 @@ public abstract class Animals implements Actor {
         energy--;
     }
 
+    /** Gør at dyr kan dræbe et andet dyr så der kan blive kaldt die på det dyr der blev dræbt
+     * dette gør at vi får det rigtige Carcass
+     *
+     * @param w hvilken verden metoden arbejder i
+     */
     final void kill(World w) {
         energy = 0;
         die(w);
     }
 
-// An animal dies when it doesnt have any energy left. When an animal dies it becomes a carcass.
+    /** An animal dies when it doesnt have any energy left. When an animal dies it becomes a carcass.
+     *
+     * @param w hvilken verden metoden arbejder i
+     */
     public void die(World w) {
         if (energy > 0) {
             return;
@@ -110,23 +133,43 @@ public abstract class Animals implements Actor {
         w.setTile(location, new Carcass(bigCarcass, hasCordyceps));
     }
 
-
+    /** en metode der kan bruges til at give energy til dyrene
+     *
+     * @param amount hvor meget energy de får
+     */
     protected void gainEnergy(int amount) {
         energy += amount;
     }
 
+    /** En metode der retunere dyrets home burrow
+     *
+     * @return homeburrow
+     */
     protected Burrow getHomeBurrow() {
         return homeBurrow;
     }
 
+    /** En metode der retunere dyrets alder
+     *
+     * @return alder
+     */
     protected int getAge() {
         return age;
     }
 
+    /** en metode der sætter en burrow til at være home burrow
+     *
+     * @param burrow det burrow der skal være home burrow
+     */
     protected void setHomeBurrow(Burrow burrow) {
         homeBurrow = burrow;
     }
 
+    /** retunerer om dyret har et home burrow og om det findes i verdenen
+     *
+     * @param w hvilken verden metoden arbejder i
+     * @return true hvis den har home burrow og det eksistere
+     */
     protected boolean hasHomeBurrow(World w) {
         return homeBurrow != null && w.contains(homeBurrow) && w.isOnTile(homeBurrow);
     }

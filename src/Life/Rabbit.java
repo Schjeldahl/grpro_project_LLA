@@ -43,7 +43,10 @@ public class Rabbit extends Animals {
         die(w);
     }
 
-    /** Spiser på det nuværende felt eller går mod græs på et ledigt nabofelt. */
+    /** Spiser på det nuværende felt eller går mod græs på et ledigt nabofelt.
+     *
+     * @param w Hvilken verden metoden arbejder i
+     */
     private void forage(World w) {
         Location position = w.getLocation(this);
         if (w.getNonBlocking(position) instanceof Grass) {
