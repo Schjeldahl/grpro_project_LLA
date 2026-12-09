@@ -46,8 +46,6 @@ public class Wolf extends Animals{
         if (!position.equals(w.getLocation(this))) {
             previousTile = position;
         }
-        walk(w);
-        age();
         die(w);
     }
 

@@ -13,7 +13,7 @@ class PlacementTest {
         Placement placement = new Placement(w, 1);
         Location tile = new Location(0,0);
         Grass grass = new Grass();
-        Rabbit rabbit = new Rabbit(0, 10, null);
+        Rabbit rabbit = new Rabbit();
 
         placement.placeNonBlocking(grass);
         placement.placeBlocking(rabbit);

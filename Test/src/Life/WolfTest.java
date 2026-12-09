@@ -40,7 +40,7 @@ public class WolfTest {
         World world = new World(3);
         Location preyTile = new Location(2, 0);
         Wolf wolf = new Wolf();
-        Rabbit rabbit = new Rabbit(0, 10, null);
+        Rabbit rabbit = new Rabbit();
         world.setTile(new Location(0, 0), wolf);
         world.setTile(preyTile, rabbit);
 
@@ -59,7 +59,7 @@ public class WolfTest {
         Location start = new Location(0, 0);
         Location prey = new Location(3, 0);
         world.setTile(start, wolf);
-        world.setTile(prey, new Rabbit(0, 10, null));
+        world.setTile(prey, new Rabbit());
 
         assertTrue(wolf.hunt(world));
 
@@ -75,7 +75,7 @@ public class WolfTest {
         Carcass carcass = new Carcass(false, false);
         world.setTile(tile, wolf);
         world.setTile(tile, carcass);
-        wolf.gainEnergy(-100);
+        wolf.gainEnergy(-40);
         int energyBeforeMeal = carcass.getEnergy();
 
         wolf.eat(world);
@@ -162,9 +162,9 @@ public class WolfTest {
     }
     @Test
     void wolfMovesTowardAnotherWolfFromItsPack() {
-        World world = new World(5);
+        World world = new World(6);
         Location start = new Location(0, 0);
-        Location packMateTile = new Location(0, 3);
+        Location packMateTile = new Location(0, 5);
         Wolf.Pack pack = new Wolf.Pack();
         Wolf wolf = new Wolf(pack);
         Wolf packMate = new Wolf(pack);
@@ -250,7 +250,7 @@ public class WolfTest {
         Location preyTile = new Location(1, 0);
         Wolf wolf = new Wolf();
         world.setTile(new Location(0, 0), wolf);
-        world.setTile(preyTile, new Rabbit(0, 10, null));
+        world.setTile(preyTile, new Rabbit());
 
         wolf.act(world);
         Carcass carcass = assertInstanceOf(Carcass.class, world.getNonBlocking(preyTile));

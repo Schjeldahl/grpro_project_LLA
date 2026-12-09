@@ -24,7 +24,7 @@ class RabbitTest {
     @Test
     void homelessRabbitFindsBurrowAtNightAndLeavesAtDay() {
         World w = new World(5);
-        Rabbit rabbit = new Rabbit(0, 10, null);
+        Rabbit rabbit = new Rabbit();
         Location entrance = new Location(2,2);
 
         w.setTile(new Location(0, 0), rabbit);
@@ -47,7 +47,7 @@ class RabbitTest {
     @Test
     void rabbitSurvivesByEatingGrass() {
         World w = new World(1);
-        Rabbit rabbit = new Rabbit(0, 1, null);
+        Rabbit rabbit = new Rabbit();
         Grass grass = new Grass();
 
         w.setTile(new Location(0, 0), rabbit);
@@ -64,9 +64,10 @@ class RabbitTest {
     @Test
     void rabbitWithoutFoodDisappearsWhenItRunsOutOfEnergy() {
         World world = new World(1);
-        Rabbit rabbit = new Rabbit(0, 1, null);
+        Rabbit rabbit = new Rabbit();
         world.setTile(new Location(0, 0), rabbit);
         world.setDay();
+        rabbit.gainEnergy(-3);
 
         rabbit.act(world);
 
@@ -82,10 +83,16 @@ class RabbitTest {
     private int turnsSurvivedAfterEatingGrass(int age) {
         World world = new World(1);
         Location tile = new Location(0, 0);
-        Rabbit rabbit = new Rabbit(age, 1, null);
+        Rabbit rabbit = new Rabbit();
+
+        for(int i = 0; i < age; i++) {
+            rabbit.age();
+        }
+
         world.setTile(tile, rabbit);
         world.setTile(tile, new Grass());
         rabbit.eatGrass(world);
+
 
         int turns = 0;
         while (world.contains(rabbit) && turns < 10) {
@@ -101,12 +108,16 @@ class RabbitTest {
     @Test
     void neighboringRabbitsCanProduceOffspringOnAFreeTile() {
         World world = new World(2);
-        Rabbit parent = new Rabbit(3, 10, null);
+        Rabbit parent = new Rabbit();
         world.setTile(new Location(0, 0), parent);
-        Rabbit partner = new Rabbit(3, 10, null);
+        Rabbit partner = new Rabbit();
         world.setTile(new Location(1, 0), partner);
         parent.r.setSeed(2); // First nextInt(100) is 8, allowing reproduction.
 
+        for(int i = 0; i < 2; i++) {
+            parent.age();
+            partner.age();
+        }
         parent.mate(world);
 
         assertEquals(3L, world.getEntities().keySet().stream()
@@ -124,9 +135,14 @@ class RabbitTest {
     @Test
     void youngRabbitCannotReproduceYet() {
         World world = new World(2);
-        Rabbit young = new Rabbit(0, 10, null);
+        Rabbit young = new Rabbit();
+        Rabbit adult = new Rabbit();
+
+        for(int i = 0; i < 0; i++) {
+            adult.age();
+        }
         world.setTile(new Location(0, 0), young);
-        world.setTile(new Location(1, 0), new Rabbit(3, 10, null));
+        world.setTile(new Location(1, 0), adult);
         young.r.setSeed(2);
 
         young.mate(world);
@@ -140,7 +156,7 @@ class RabbitTest {
     void homelessRabbitCanDigAndAdoptABurrow() {
         World world = new World(1);
         Location tile = new Location(0, 0);
-        Rabbit rabbit = new Rabbit(0, 10, null);
+        Rabbit rabbit = new Rabbit();
         world.setTile(tile, rabbit);
         world.setDay();
         rabbit.r.setSeed(0); // First nextInt(10) is 0, allowing digging.
@@ -155,7 +171,8 @@ class RabbitTest {
     void rabbitGoesDirectlyToGrassOnAFreeNeighboringTile() {
         World world = new World(3);
         Location foodTile = new Location(1, 0);
-        Rabbit rabbit = new Rabbit(0, 1, null);
+        Rabbit rabbit = new Rabbit();
+        rabbit.gainEnergy(-3);
         Grass grass = new Grass();
         world.setTile(new Location(1, 1), rabbit);
         world.setTile(foodTile, grass);
@@ -174,8 +191,8 @@ class RabbitTest {
         World world = new World(2);
         Location entrance = new Location(0, 0);
         Burrow burrow = new Burrow(false);
-        Rabbit first = new Rabbit(0, 10, null);
-        Rabbit second = new Rabbit(0, 10, null);
+        Rabbit first = new Rabbit();
+        Rabbit second = new Rabbit();
         world.setTile(entrance, burrow);
         world.setTile(new Location(1, 0), first);
         world.setTile(new Location(0, 1), second);

@@ -26,8 +26,8 @@ public class BearTest {
         Location home = new Location(1, 1);
         Location preyTile = new Location(3, 1);
         Bear bear = new Bear(home);
-        int initialEnergy = 10;
-        Rabbit rabbit = new Rabbit(0, initialEnergy, null);
+        Rabbit rabbit = new Rabbit();
+        rabbit.gainEnergy(6);
         world.setTile(home, bear);
         world.setTile(preyTile, rabbit);
 
@@ -36,7 +36,7 @@ public class BearTest {
         bear.act(world);
 
         assertTrue(world.contains(rabbit), "A healthy rabbit should survive one attack");
-        assertTrue(turnsUntilEnergyRunsOut(world, rabbit) < initialEnergy,
+        assertEquals(5, turnsUntilEnergyRunsOut(world, rabbit),
                 "The attack should reduce the rabbit's energy");
     }
 
@@ -48,7 +48,7 @@ public class BearTest {
         Location wolfTile = new Location(3, 1);
         Bear bear = new Bear(home);
         Wolf wolf = new Wolf();
-        Rabbit rabbit = new Rabbit(0, 10, null);
+        Rabbit rabbit = new Rabbit();
         world.setTile(home, bear);
         world.setTile(wolfTile, wolf);
         world.setTile(new Location(0, 1), rabbit);
@@ -141,7 +141,7 @@ public class BearTest {
         Bear bear = new Bear(tile);
         world.setTile(tile, bear);
         world.setTile(tile, food);
-        bear.gainEnergy(-100);
+        bear.gainEnergy(-50);
         bear.eat(world);
         return bear;
     }
