@@ -43,7 +43,10 @@ public class Rabbit extends Animals {
         die(w);
     }
 
-    /** Spiser på det nuværende felt eller går mod græs på et ledigt nabofelt. */
+    /** Spiser på det nuværende felt eller går mod græs på et ledigt nabofelt.
+     *
+     * @param w Hvilken verden metoden arbejder i
+     */
     private void forage(World w) {
         Location position = w.getLocation(this);
         if (w.getNonBlocking(position) instanceof Grass) {
@@ -82,6 +85,7 @@ public class Rabbit extends Animals {
 
     /** This method makes the rabbit that does not have a home randomly dig one or
      * if it is night it finds a random one and makes that its home
+     * it also makes sure the burrow it finds is not a burrow of a different animal
      * @param w This parameter tells the method what world it is working in
      */
     private void findOrDigHomeBurrow(World w) {
@@ -94,7 +98,8 @@ public class Rabbit extends Animals {
             List<Burrow> burrows = new ArrayList<>();
 
             for (var entry : w.getEntities().entrySet()) {
-                if (entry.getKey() instanceof Burrow burrow && entry.getValue() != null) {
+                if (entry.getKey() instanceof Burrow burrow && entry.getValue() != null
+                && !burrow.isMadeByBigAnimal()) {
                     burrows.add(burrow);
                 }
             }
@@ -108,7 +113,7 @@ public class Rabbit extends Animals {
         Location l = w.getLocation(this);
         Object ground = w.getNonBlocking(l);
 
-        if (ground instanceof Burrow burrow) {
+        if (ground instanceof Burrow burrow && !burrow.isMadeByBigAnimal()) {
             setHomeBurrow(burrow);
         } else if (ground == null && r.nextInt(10) == 0) {
             Burrow burrow = new Burrow(false); // false bestemmer hullets størrelse
@@ -135,7 +140,10 @@ public class Rabbit extends Animals {
         }
     }
 
-    /** To voksne nabokaniner kan få en unge og holder derefter en pause. */
+    /** To voksne nabokaniner kan få en unge og holder derefter en pause.
+     *
+     * @param w Dette fortæller hvilken verden metoden arbejder i
+     */
     public void mate(World w) {
         if (getAge() < nextBreedingAge) {
             return;

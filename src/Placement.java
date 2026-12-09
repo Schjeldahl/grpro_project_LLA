@@ -55,7 +55,10 @@ public class Placement {
         this.w.setTile(l, object);
     }
 
-    /** Placér et blocking objekt, hvor dets startplacering også gives til konstruktøren. */
+    /** Placér et blocking objekt, hvor dets startplacering også gives til konstruktøren.
+     *
+     * @param objectFactory
+     */
     public void placeBlocking(Function<Location, ?> objectFactory) {
         Location l;
 
@@ -68,7 +71,11 @@ public class Placement {
         w.setTile(l, objectFactory.apply(l));
     }
 
-    /** Placér et blocking objekt på en fast placering og giv placeringen til konstruktøren. */
+    /** Placér et blocking objekt på en fast placering og giv placeringen til konstruktøren.
+     *
+     * @param l locationen der skal placeres på
+     * @param objectFactory
+     */
     public void placeBlocking(Location l, Function<Location, ?> objectFactory) {
         if (!w.isTileEmpty(l)) {
             throw new IllegalArgumentException("Placeringen er allerede optaget: " + l);

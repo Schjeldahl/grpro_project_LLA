@@ -12,7 +12,10 @@ public class Grass  implements Actor, NonBlocking {
        grow(w);
     }
 
-    /** Græs spreder sig om natten og med længere mellemrum om dagen. */
+    /** Græs spreder sig om natten og med længere mellemrum om dagen.
+     *
+     * @param w Hvilken verden metoden arbejder i
+     */
     public void grow(World w) {
         int time = w.getCurrentTime();
         if (w.isDay() && (time == 0 || time % DAY_GROWTH_INTERVAL != 0)) {

@@ -18,6 +18,7 @@ public class Bear extends Animals {
     @Override
     public void act(World w) {
         walk(w);
+        gainEnergy(-1);
         age();
         mate(w);
         eat(w);
@@ -41,11 +42,13 @@ public class Bear extends Animals {
         }
     }
 
-    /**
-     * Bjørnen kan kun bevæge sig rundt indenfor sin hjemmebase.
+    /** Bjørnen kan kun bevæge sig rundt indenfor sin hjemmebase.
      * Den kan bevæge sig med en radius på 2 rundt om sin fødeplads.
      * Den skal jage dyr der er i dens territorie, eller se efter mad (ådsler eller bær).
+     *
+     * @param w hvilken verden metoden arbejder i
      */
+
     @Override
 
     public void walk(World w) {
@@ -91,9 +94,13 @@ public class Bear extends Animals {
                 w.move(this, next);
             }
         }
-        gainEnergy(-1);
     }
 
+    /** en metode der lader bjørnen angribe andre dyr
+     *
+     * @param w Hvilken verden metoden arbejder i
+     * @param animalLocation locationen for det andet dyr
+     */
     public void attack(World w, Location animalLocation) {
         Object object = w.getTile(animalLocation);
 
@@ -103,7 +110,13 @@ public class Bear extends Animals {
         }
     }
 
-    /** Prioriterer ulve i territoriet og vælger det nærmeste bytte af samme type. */
+    /** Prioriterer ulve i territoriet og vælger det nærmeste bytte af samme type.
+     *
+     * @param w Hvilken verden metoden arbejder i
+     * @param area Bjørnens hjemme område
+     * @param current location på bjørnen
+     * @return nærmeste dyr
+     */
     public Location findNearestAnimal(World w, Set<Location> area, Location current) {
         Location nearest = null;
         int nearestDistance = Integer.MAX_VALUE;
@@ -127,6 +140,13 @@ public class Bear extends Animals {
         return nearest;
     }
 
+    /** en metode der finder det nærmeste carcass
+     *
+     * @param w Hvilken verden metoden arbejder i
+     * @param area Bjørnens hjemme område
+     * @param current locationen på bjørnen
+     * @return nærmeste carcass til bjørnen
+     */
     public Location findNearestCarcass(World w, Set<Location> area, Location current) {
         Location nearest = null;
         int nearestDistance = Integer.MAX_VALUE;
@@ -146,6 +166,13 @@ public class Bear extends Animals {
         return nearest;
     }
 
+    /** en metode der finder den nærmeste berry bush
+     *
+     * @param w Hvilken verden metoden arbejder i
+     * @param area Bjørnens hjemme område
+     * @param current locationen på bjørnen
+     * @return nærmeste berry bush
+     */
     public Location findNearestBerryBush(World w, Set<Location> area, Location current) {
         Location nearest = null;
         int nearestDistance = Integer.MAX_VALUE;
@@ -164,6 +191,14 @@ public class Bear extends Animals {
 
         return nearest;
     }
+
+    /** en metode der rykker bjørnen et skridt tættere på sit target
+     *
+     * @param w Hvilken verden metoden arbejder i
+     * @param current bjørnens nuværende location
+     * @param target bjørnens target
+     * @param homeArea bjørnens hjemme område
+     */
     public void moveOneStepToward(World w, Location current, Location target, Set<Location> homeArea) {
         Set<Location> candidates = w.getEmptySurroundingTiles(current);
         candidates.retainAll(homeArea);
@@ -188,8 +223,10 @@ public class Bear extends Animals {
     }
 
 
-
-    //Bjørnen kan spise bær eller ådsler
+    /** en metode der gør en bjørn kan spise
+     *
+     * @param w Hvilken verden metoden arbejder i
+     */
     public void eat(World w) {
 
         // Spis bær

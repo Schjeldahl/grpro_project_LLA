@@ -12,7 +12,11 @@ import java.io.FileNotFoundException;
 
 public class Main {
 
-    /** Starter simuleringen med standardfilen eller filen angivet i første programargument. */
+    /** Starter simuleringen med standardfilen eller filen angivet i første programargument.
+     *
+     * @param args
+     * @throws FileNotFoundException
+     */
     public static void main(String[] args) throws FileNotFoundException{
 
         int delay = 1000;
@@ -42,13 +46,16 @@ public class Main {
 
     }
 
-    /**
-     * Læser linjerne efter kortstørrelsen og placerer objekterne i verdenen.
+    /** Læser linjerne efter kortstørrelsen og placerer objekterne i verdenen.
      * Typenavne kan skrives med store og små bogstaver. Bjørne med faste
      * koordinater placeres først, så tilfældige placeringer ikke optager deres felter.
      * Hver ulvelinje opretter sin egen flok. Linjer med {@code cordyceps}
      * angiver værtsdyret før antallet.
+     *
+     * @param scanner
+     * @param w
      */
+
     static void loadEntities(Scanner scanner, World w) {
         Placement placement = new Placement(w, w.getSize());
         Random r = new Random();
