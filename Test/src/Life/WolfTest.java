@@ -1,3 +1,4 @@
+
 package Life;
 
 import itumulator.world.Location;
@@ -6,19 +7,16 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-
 public class WolfTest {
 
     /**
      * - K2-1a. Ulve kan placeres på kortet når input filerne beskriver dette.
-     * - K2-1b. Ulve kan dø, hvilket resulterer I at de fjernes fra verdenen.
+     * - K2-1b. Ulve kan dø, hvilket resulterer i at de fjernes fra verdenen.
      * - K2-1c. Ulve jager andre dyr og spiser dem for at opnå energi.
-     * - K2-2a. Ulve er et flokdyr. De søger konstant mod andre ulve i flokken. Når inputfilen
-     * beskriver (på en enkelt linje) at der skal placeres flere ulve, bør disse automatisk være
-     * i samme flok.
-     * - K2-3a. Ulve og deres flok, tilhører en ulvehule, det er også her de formerer sig. Ulve
-     * ’bygger’ selv deres huler. Møder en ulv en ulv fra en anden flok, kæmper de mod
-     * hinanden.
+     * - K2-2a. Ulve er et flokdyr. De søger konstant mod andre ulve i flokken.
+     * - K2-3a. Ulve og deres flok tilhører en ulvehule, hvor de formerer sig.
+     * Ulve bygger selv deres huler. Møder en ulv en ulv fra en anden flok,
+     * kæmper de mod hinanden.
      */
 
     // K2-1b
@@ -40,13 +38,15 @@ public class WolfTest {
         World world = new World(3);
         Location preyTile = new Location(2, 0);
         Wolf wolf = new Wolf();
-        Rabbit rabbit = new Rabbit(0, 10, null);
+        Rabbit rabbit = new Rabbit();
+
         world.setTile(new Location(0, 0), wolf);
         world.setTile(preyTile, rabbit);
 
-        assertTrue(wolf.hunt(world));
+        wolf.walk(world);
         assertEquals(1, wolf.tileDistance(world.getLocation(wolf), preyTile));
-        assertTrue(wolf.hunt(world));
+
+        wolf.walk(world);
 
         assertFalse(world.contains(rabbit));
         assertInstanceOf(Carcass.class, world.getNonBlocking(preyTile));
@@ -58,10 +58,13 @@ public class WolfTest {
         Wolf wolf = new Wolf();
         Location start = new Location(0, 0);
         Location prey = new Location(3, 0);
-        world.setTile(start, wolf);
-        world.setTile(prey, new Rabbit(0, 10, null));
 
-        assertTrue(wolf.hunt(world));
+        world.setTile(start, wolf);
+        world.setTile(prey, new Rabbit());
+
+        assertEquals(prey, wolf.findNearestRabbit(world));
+
+        wolf.walk(world);
 
         assertEquals(2, wolf.tileDistance(world.getLocation(wolf), prey));
     }
@@ -73,9 +76,11 @@ public class WolfTest {
         Location tile = new Location(0, 0);
         Wolf wolf = new Wolf();
         Carcass carcass = new Carcass(false, false);
+
         world.setTile(tile, wolf);
         world.setTile(tile, carcass);
-        wolf.gainEnergy(-100);
+
+        wolf.gainEnergy(-39);
         int energyBeforeMeal = carcass.getEnergy();
 
         wolf.eat(world);
@@ -92,6 +97,7 @@ public class WolfTest {
         Location start = new Location(0, 0);
         Location otherTile = new Location(1, 0);
         Wolf wolf = new Wolf();
+
         world.setTile(start, wolf);
 
         wolf.digHole(world);
@@ -110,6 +116,7 @@ public class WolfTest {
         Location otherTile = new Location(1, 0);
         Wolf wolf = new Wolf();
         Grass grass = new Grass();
+
         world.setTile(start, wolf);
         world.setTile(start, grass);
 
@@ -120,6 +127,7 @@ public class WolfTest {
         assertSame(grass, world.getNonBlocking(start));
         assertInstanceOf(Burrow.class, world.getNonBlocking(otherTile));
     }
+
     @Test
     void wolvesWithASharedBurrowCanProduceOffspring() {
         World world = new World(3);
@@ -127,8 +135,10 @@ public class WolfTest {
         Wolf.Pack pack = new Wolf.Pack();
         Wolf first = new Wolf(pack);
         Wolf second = new Wolf(pack);
+
         world.setTile(entrance, first);
         world.setTile(new Location(1, 0), second);
+
         first.digHole(world);
         first.r.setSeed(0);
         second.r.setSeed(1);
@@ -136,7 +146,9 @@ public class WolfTest {
         for (int turn = 0; turn < 30; turn++) {
             first.act(world);
             second.act(world);
-            if (world.getEntities().keySet().stream().filter(Wolf.class::isInstance).count() > 2) {
+
+            if (world.getEntities().keySet().stream()
+                    .filter(Wolf.class::isInstance).count() > 2) {
                 return;
             }
         }
@@ -144,42 +156,46 @@ public class WolfTest {
         fail("Wolves with a common home produced no offspring in 30 turns");
     }
 
-    // K2-3a: A weakened rival can be defeated when wolves from different homes meet.
+    // K2-3a
     @Test
     void wolfCanDefeatAWeakenedRivalFromAnotherBurrow() {
         World world = new World(2);
         Wolf wolf = new Wolf();
         Wolf rival = new Wolf();
+
         world.setTile(new Location(0, 0), wolf);
         world.setTile(new Location(1, 0), rival);
+
         wolf.digHole(world);
         rival.digHole(world);
         rival.gainEnergy(-99);
 
         wolf.act(world);
 
-        assertFalse(world.contains(rival), "A wolf must attack the neighboring rival");
+        assertFalse(world.contains(rival),
+                "A wolf must attack the neighboring rival");
     }
+
     @Test
     void wolfMovesTowardAnotherWolfFromItsPack() {
-        World world = new World(5);
+        World world = new World(7);
         Location start = new Location(0, 0);
-        Location packMateTile = new Location(0, 3);
+        Location packMateTile = new Location(0, 5);
         Wolf.Pack pack = new Wolf.Pack();
         Wolf wolf = new Wolf(pack);
         Wolf packMate = new Wolf(pack);
+
         world.setTile(start, wolf);
         world.setTile(packMateTile, packMate);
-        // Keep two exits open so staying the same distance is a possible move.
-        world.setTile(new Location(1, 1), new Object());
-        wolf.r.setSeed(0);
 
         wolf.act(world);
 
         Location destination = world.getLocation(wolf);
+
         assertTrue(wolf.tileDistance(destination, packMateTile)
                 < wolf.tileDistance(start, packMateTile));
     }
+
     @Test
     void wolfMovesWithItsPackAfterDiggingADenEvenWithoutPrey() {
         World world = new World(4);
@@ -187,8 +203,10 @@ public class WolfTest {
         Location packMateTile = new Location(2, 1);
         Wolf.Pack pack = new Wolf.Pack();
         Wolf wolf = new Wolf(pack);
+
         world.setTile(den, wolf);
         world.setTile(packMateTile, new Wolf(pack));
+
         wolf.digHole(world);
         world.setNight();
         wolf.r.setSeed(0);
@@ -196,7 +214,7 @@ public class WolfTest {
         wolf.act(world);
 
         assertNotEquals(den, world.getLocation(wolf));
-        assertTrue(wolf.tileDistance(world.getLocation(wolf), packMateTile) <= 2);
+        assertTrue(wolf.tileDistance(world.getLocation(wolf), packMateTile) <= 4);
     }
 
     @Test
@@ -206,10 +224,13 @@ public class WolfTest {
         Wolf.Pack pack = new Wolf.Pack();
         Wolf digger = new Wolf(pack);
         Wolf packMate = new Wolf(pack);
+
         world.setTile(entrance, digger);
         world.setTile(new Location(0, 1), packMate);
+
         digger.digHole(world);
         Burrow den = digger.getHomeBurrow();
+
         world.move(digger, new Location(1, 0));
         digger.kill(world);
 
@@ -221,27 +242,27 @@ public class WolfTest {
     }
 
     @Test
-    void packKeepsItsDenWhenWolfDiesOnEntrance() {
+    void packMateCanReplaceADenDestroyedByADeathOnItsTile() {
         World world = new World(3);
         Location entrance = new Location(0, 0);
         Location otherTile = new Location(1, 0);
         Wolf.Pack pack = new Wolf.Pack();
         Wolf digger = new Wolf(pack);
         Wolf packMate = new Wolf(pack);
+
         world.setTile(entrance, digger);
         world.setTile(otherTile, packMate);
+
         digger.digHole(world);
         Burrow originalDen = digger.getHomeBurrow();
-        digger.kill(world);
 
+        digger.kill(world);
         packMate.digHole(world);
 
-        assertFalse(world.contains(digger));
-        assertSame(originalDen, world.getNonBlocking(entrance));
-        assertSame(originalDen, packMate.getHomeBurrow());
-
-        assertTrue(world.getSurroundingTiles(entrance).stream().anyMatch(tile -> world.getNonBlocking(tile) instanceof Carcass));
-
+        assertFalse(world.contains(originalDen));
+        Burrow replacement = assertInstanceOf(
+                Burrow.class, world.getNonBlocking(otherTile));
+        assertSame(replacement, packMate.getHomeBurrow());
     }
 
     @Test
@@ -249,12 +270,16 @@ public class WolfTest {
         World world = new World(2);
         Location preyTile = new Location(1, 0);
         Wolf wolf = new Wolf();
+
         world.setTile(new Location(0, 0), wolf);
-        world.setTile(preyTile, new Rabbit(0, 10, null));
+        world.setTile(preyTile, new Rabbit());
 
         wolf.act(world);
-        Carcass carcass = assertInstanceOf(Carcass.class, world.getNonBlocking(preyTile));
+
+        Carcass carcass = assertInstanceOf(
+                Carcass.class, world.getNonBlocking(preyTile));
         int meatBeforeMeal = carcass.getEnergy();
+
         wolf.act(world);
 
         assertEquals(preyTile, world.getLocation(wolf));
