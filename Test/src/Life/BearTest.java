@@ -3,6 +3,7 @@ package Life;
 import itumulator.world.Location;
 import itumulator.world.World;
 import org.junit.jupiter.api.Test;
+import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -153,5 +154,32 @@ public class BearTest {
         }
         assertFalse(world.contains(animal), "Expected the animal's energy to run out");
         return turns;
+    }
+
+    @Test
+    void bearCanMateWhenAgeFive() {
+        World world = new World(3);
+        Location firstTile = new Location(1, 1);
+        Location secondTile = new Location(2, 1);
+
+        Bear bear1 = new Bear(firstTile);
+        Bear bear2 = new Bear(secondTile);
+
+        world.setTile(firstTile, bear1);
+        world.setTile(secondTile,bear2);
+
+        for (int i = 0; i < 5; i++) {
+            bear1.age();
+            bear2.age();
+        }
+
+        bear1.r.setSeed(0);
+        bear1.mate(world);
+
+        Set<Location> locations = world.getSurroundingTiles(firstTile, 3);
+        locations.add(firstTile);
+
+        assertEquals(3, world.getAll(Bear.class, locations).size(),
+                "Two bears aged five should be able to produce an offspring");
     }
 }
