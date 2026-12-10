@@ -39,7 +39,7 @@ public class AnimalsTest {
     void infectedAnimalLeavesACarcassWithFungus() {
         World world = new World(1);
         Location tile = new Location(0, 0);
-        Rabbit rabbit = new Rabbit(0, 10, null);
+        Rabbit rabbit = new Rabbit();
         rabbit.infectWithCordyceps();
         world.setTile(tile, rabbit);
 

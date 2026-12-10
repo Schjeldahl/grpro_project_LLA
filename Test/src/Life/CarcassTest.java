@@ -24,7 +24,7 @@ public class CarcassTest {
         World world = new World(2);
         Location rabbitTile = new Location(0, 0);
         Location wolfTile = new Location(1, 0);
-        Rabbit rabbit = new Rabbit(0, 10, null);
+        Rabbit rabbit = new Rabbit();
         Wolf wolf = new Wolf();
         world.setTile(rabbitTile, rabbit);
         world.setTile(wolfTile, wolf);

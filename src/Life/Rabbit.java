@@ -12,7 +12,7 @@ public class Rabbit extends Animals {
     private int nextBreedingAge = BREEDING_INTERVAL;
 
     public Rabbit() {
-        super(0, 4, null);
+        super(0, 10, null);
     }
 
     @Override

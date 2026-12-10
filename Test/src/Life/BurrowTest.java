@@ -24,7 +24,7 @@ public class BurrowTest {
         World world = new World(1);
         Location tile = new Location(0, 0);
         Burrow burrow = new Burrow(false);
-        Rabbit rabbit = new Rabbit(0, 10, null);
+        Rabbit rabbit = new Rabbit();
         world.setTile(tile, burrow);
 
         world.setTile(tile, rabbit);
