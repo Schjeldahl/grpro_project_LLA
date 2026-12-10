@@ -22,7 +22,7 @@ public class Main {
         int delay = 1000;
         int display_size = 1000;
         Program p;
-        String inputPath = args.length == 0 ? "inputs/week-3/tf3-3ab.txt" : args[0];
+        String inputPath = args.length == 0 ? "inputs/homemade/t1.txt" : args[0];
         try (Scanner scanner = new Scanner(new File(inputPath))) {
             int size = Integer.parseInt(scanner.nextLine().trim());
             p = new Program(size, display_size, delay);

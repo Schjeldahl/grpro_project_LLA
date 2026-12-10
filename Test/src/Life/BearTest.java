@@ -35,7 +35,7 @@ public class BearTest {
         bear.act(world);
 
         assertTrue(world.contains(rabbit), "A healthy rabbit should survive one attack");
-        assertTrue(turnsUntilEnergyRunsOut(world, rabbit) < 10,
+        assertTrue(turnsUntilEnergyRunsOut(world, rabbit) < 20,
                 "The attack should reduce the rabbit's energy");
     }
 
