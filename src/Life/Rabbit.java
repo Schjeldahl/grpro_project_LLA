@@ -6,12 +6,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Rabbit extends Animals {
-    private static final int BREEDING_CHANCE_PERCENT = 20;
+    public static final int STARTING_ENERGY = 20;
+    private static final int BREEDING_CHANCE_PERCENT = 80;
     private static final int BREEDING_INTERVAL = 2;
     private int nextBreedingAge = BREEDING_INTERVAL;
 
     public Rabbit() {
-        super(0, 10, null);
+        super(0, STARTING_ENERGY, null);
     }
 
     @Override

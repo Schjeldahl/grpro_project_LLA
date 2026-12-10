@@ -16,7 +16,7 @@ public class Wolf extends Animals {
 
     private static final int HUNT_RADIUS = 5;
     private static final int CARCASS_RADIUS = 2;
-    private static final int PACK_RADIUS = 4;
+    private static final int PACK_RADIUS = 6;
 
     private final Pack pack;
     private Location previousTile;
@@ -49,7 +49,6 @@ public class Wolf extends Animals {
 
             eat(w);
         }
-
         age();
         die(w);
     }
