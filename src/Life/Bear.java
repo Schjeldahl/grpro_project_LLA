@@ -33,8 +33,8 @@ public class Bear extends Animals {
         for (Location neighbour : w.getSurroundingTiles(w.getLocation(this))) {
             Set<Location> empty = w.getEmptySurroundingTiles(w.getLocation(this));
             List<Location> list = new ArrayList<>(empty);
-            if (w.getTile(neighbour) instanceof Bear) {
-                if (!list.isEmpty() && super.getAge() >= 5) {
+            if (w.getTile(neighbour) instanceof Bear otherBear) {
+                if (!list.isEmpty() && super.getAge() >= 5 && otherBear.getAge() >= 5) {
                     Location l = list.get(r.nextInt(list.size()));
                     w.setTile(l, new Bear(l));
                 }
