@@ -29,7 +29,7 @@ public class Bear extends Animals {
      *
      * @param w Tells the method what world it is working in
      */
-    public void mate(World w) {
+    void mate(World w) {
         for (Location neighbour : w.getSurroundingTiles(w.getLocation(this))) {
             Set<Location> empty = w.getEmptySurroundingTiles(w.getLocation(this));
             List<Location> list = new ArrayList<>(empty);
@@ -51,7 +51,7 @@ public class Bear extends Animals {
 
     @Override
 
-    public void walk(World w) {
+    protected void walk(World w) {
         Location current = w.getLocation(this);
         Set<Location> homeArea = w.getSurroundingTiles(homeLocation, 2);
         homeArea.add(homeLocation);
@@ -126,7 +126,7 @@ public class Bear extends Animals {
      * @param current location på bjørnen
      * @return nærmeste dyr
      */
-    public Location findNearestAnimal(World w, Set<Location> area, Location current) {
+    private Location findNearestAnimal(World w, Set<Location> area, Location current) {
         Location nearest = null;
         int nearestDistance = Integer.MAX_VALUE;
         boolean foundWolf = false;
@@ -156,7 +156,7 @@ public class Bear extends Animals {
      * @param current locationen på bjørnen
      * @return nærmeste carcass til bjørnen
      */
-    public Location findNearestCarcass(World w, Set<Location> area, Location current) {
+    private Location findNearestCarcass(World w, Set<Location> area, Location current) {
         Location nearest = null;
         int nearestDistance = Integer.MAX_VALUE;
 
@@ -182,7 +182,7 @@ public class Bear extends Animals {
      * @param current locationen på bjørnen
      * @return nærmeste berry bush
      */
-    public Location findNearestBerryBush(World w, Set<Location> area, Location current) {
+    private Location findNearestBerryBush(World w, Set<Location> area, Location current) {
         Location nearest = null;
         int nearestDistance = Integer.MAX_VALUE;
 
@@ -208,7 +208,7 @@ public class Bear extends Animals {
      * @param target bjørnens target
      * @param homeArea bjørnens hjemme område
      */
-    public void moveOneStepToward(World w, Location current, Location target, Set<Location> homeArea) {
+    private void moveOneStepToward(World w, Location current, Location target, Set<Location> homeArea) {
         Set<Location> candidates = w.getEmptySurroundingTiles(current);
         candidates.retainAll(homeArea);
 
@@ -236,7 +236,7 @@ public class Bear extends Animals {
      *
      * @param w Hvilken verden metoden arbejder i
      */
-    public void eat(World w) {
+    void eat(World w) {
 
         // Spis bær
         if (w.getNonBlocking(w.getLocation(this)) instanceof Bush bush && bush.hasBerries()) {

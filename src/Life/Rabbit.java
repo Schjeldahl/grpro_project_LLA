@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Rabbit extends Animals {
-    public static final int STARTING_ENERGY = 20;
+    private static final int STARTING_ENERGY = 20;
     private static final int BREEDING_CHANCE_PERCENT = 80;
     private static final int BREEDING_INTERVAL = 2;
     private int nextBreedingAge = BREEDING_INTERVAL;
@@ -70,7 +70,7 @@ public class Rabbit extends Animals {
      * old it is
      * @param w This parameter tells the method what world it is working in
      */
-    public void eatGrass(World w) {
+    void eatGrass(World w) {
         if (w.getNonBlocking(w.getLocation(this)) instanceof Grass grass) {
             w.delete(grass);
             if (getAge() <= 3) {
@@ -144,7 +144,7 @@ public class Rabbit extends Animals {
      *
      * @param w Dette fortæller hvilken verden metoden arbejder i
      */
-    public void mate(World w) {
+    void mate(World w) {
         if (getAge() < nextBreedingAge) {
             return;
         }

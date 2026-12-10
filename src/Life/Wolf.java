@@ -41,7 +41,11 @@ public class Wolf extends Animals {
         if (!fightRival(w)) {
             Location position = w.getLocation(this);
 
-            walk(w);
+            if(w.isNight() && hasHomeBurrow(w)) {
+                goToDen(w);
+            } else {
+                walk(w);
+            }
 
             if (!position.equals(w.getLocation(this))) {
                 previousTile = position;
@@ -92,7 +96,7 @@ public class Wolf extends Animals {
      * @param w den verden metoden arbejder i
      */
     @Override
-    public void walk(World w) {
+    protected void walk(World w) {
         Location position = w.getLocation(this);
 
         // Prioritet 1: Bliv ved et ådsel, hvis der er energi tilbage.
@@ -140,7 +144,7 @@ public class Wolf extends Animals {
      *
      * @param w den verden metoden arbejder i
      */
-    public void eat(World w) {
+    void eat(World w) {
         if (w.getNonBlocking(w.getLocation(this)) instanceof Carcass carcass) {
 
             int maxMeal;
@@ -168,7 +172,7 @@ public class Wolf extends Animals {
      * @param w den verden metoden arbejder i
      * @return kaninens position eller null, hvis ingen kaniner findes
      */
-    public Location findNearestRabbit(World w) {
+    Location findNearestRabbit(World w) {
         Location position = w.getLocation(this);
         Location nearest = null;
         int nearestDistance = Integer.MAX_VALUE;
@@ -193,7 +197,7 @@ public class Wolf extends Animals {
      * @param w den verden metoden arbejder i
      * @return ådselets position eller null, hvis ingen findes
      */
-    public Location findNearestCarcass(World w) {
+    private Location findNearestCarcass(World w) {
         Location position = w.getLocation(this);
         Location nearest = null;
         int nearestDistance = Integer.MAX_VALUE;
@@ -335,6 +339,16 @@ public class Wolf extends Animals {
         }
 
         return false;
+    }
+
+    /** denne metode får ulve til at gå mod deres den
+     *
+     * @param w Hvilken verden metoden arbejder i
+     */
+    private void goToDen(World w){
+        Location den = w.getLocation(getHomeBurrow());
+        moveOneStepToward(w, den);
+
     }
 }
 
