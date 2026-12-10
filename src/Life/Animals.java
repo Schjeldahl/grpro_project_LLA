@@ -51,7 +51,7 @@ public abstract class Animals implements Actor {
      * så de ikke blokkere de andre dyr i hulen
      * @param w hvilken verden metoden arbejder i
      */
-    public void wakeUp(World w) {
+    protected void wakeUp(World w) {
         if (!w.isOnTile(this)) {
             if (w.isNight()) {
                 return;
@@ -75,7 +75,7 @@ public abstract class Animals implements Actor {
     /** denne øger dyrenes alder
      *
      */
-    public void age() {
+    protected void age() {
         age++;
     }
 
@@ -83,7 +83,7 @@ public abstract class Animals implements Actor {
      *
      * @param w hvilken verden metoden arbejder i
      */
-    public void walk(World w) {
+    protected void walk(World w) {
         Set<Location> neighbours = w.getEmptySurroundingTiles(w.getLocation(this));
         List<Location> list = new ArrayList<>(neighbours);
         if (!list.isEmpty()) {
@@ -107,7 +107,7 @@ public abstract class Animals implements Actor {
      *
      * @param w hvilken verden metoden arbejder i
      */
-    public void die(World w) {
+    protected void die(World w) {
         if (energy > 0) {
             return;
         }
@@ -180,7 +180,7 @@ public abstract class Animals implements Actor {
      * @param b this is the target location
      * @return it returns the distance in steps
      */
-    public int tileDistance(Location a, Location b) {
+    protected int tileDistance(Location a, Location b) {
         return Math.max(
                 Math.abs(a.getX() - b.getX()),
                 Math.abs(a.getY() - b.getY())
