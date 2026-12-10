@@ -16,7 +16,7 @@ public class Wolf extends Animals {
 
     private static final int HUNT_RADIUS = 5;
     private static final int CARCASS_RADIUS = 2;
-    private static final int PACK_RADIUS = 6;
+    private static final int PACK_RADIUS = 4;
 
     private final Pack pack;
     private Location previousTile;
@@ -107,8 +107,9 @@ public class Wolf extends Animals {
         if (rabbitLocation != null) {
             if (tileDistance(position, rabbitLocation) == 1) {
                 if (w.getTile(rabbitLocation) instanceof Rabbit rabbit) {
-                    rabbit.kill(w);
-                }
+                        rabbit.gainEnergy(-5);
+                        rabbit.die(w);
+                    }
                 return;
             }
 

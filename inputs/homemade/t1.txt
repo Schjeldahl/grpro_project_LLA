@@ -1,6 +1,8 @@
 20
 grass 10
-rabbit 4-5
+rabbit 20
 cordyceps rabbit 1-2
-wolf 3
-bear 2
+wolf 5
+wolf 5
+bear 5
+berry 8

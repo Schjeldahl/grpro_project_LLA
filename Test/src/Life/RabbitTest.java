@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class RabbitTest {
-    private static final int DEFAULT_ENERGY = 20;
+    private static final int DEFAULT_ENERGY = Rabbit.STARTING_ENERGY;
 
     private Rabbit rabbitWithAgeAndEnergy(int age, int energy) {
         Rabbit rabbit = new Rabbit();
