@@ -105,8 +105,17 @@ public class Bear extends Animals {
         Object object = w.getTile(animalLocation);
 
         if (object instanceof Animals animal && !(animal instanceof Bear)) {
-            animal.gainEnergy(-5);
-            animal.die(w);
+
+            // Hvis det er en ulv mister ulven 5 energi
+            if (object instanceof Wolf wolf) {
+                wolf.gainEnergy(-5);
+                wolf.die(w);
+
+            // hvis det er en kanin bliver kaninen dræbt
+            } else if (object instanceof Rabbit rabbit) {
+                rabbit.kill(w);
+            }
+
         }
     }
 
