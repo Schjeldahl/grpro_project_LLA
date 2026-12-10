@@ -214,7 +214,7 @@ public class WolfTest {
         world.setTile(packMateTile, new Wolf(pack));
 
         wolf.digHole(world);
-        world.setNight();
+        world.setDay();
         wolf.r.setSeed(0);
 
         wolf.act(world);
