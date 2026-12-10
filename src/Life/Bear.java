@@ -33,8 +33,8 @@ public class Bear extends Animals {
         for (Location neighbour : w.getSurroundingTiles(w.getLocation(this))) {
             Set<Location> empty = w.getEmptySurroundingTiles(w.getLocation(this));
             List<Location> list = new ArrayList<>(empty);
-            if (w.getTile(neighbour) instanceof Bear) {
-                if (!list.isEmpty() && super.getAge() >= 5) {
+            if (w.getTile(neighbour) instanceof Bear otherBear) {
+                if (!list.isEmpty() && super.getAge() >= 5 && otherBear.getAge() >= 5) {
                     Location l = list.get(r.nextInt(list.size()));
                     w.setTile(l, new Bear(l));
                 }
@@ -105,8 +105,17 @@ public class Bear extends Animals {
         Object object = w.getTile(animalLocation);
 
         if (object instanceof Animals animal && !(animal instanceof Bear)) {
-            animal.gainEnergy(-5);
-            animal.die(w);
+
+            // Hvis det er en ulv mister ulven 5 energi
+            if (object instanceof Wolf wolf) {
+                wolf.gainEnergy(-5);
+                wolf.die(w);
+
+            // hvis det er en kanin bliver kaninen dræbt
+            } else if (object instanceof Rabbit rabbit) {
+                rabbit.kill(w);
+            }
+
         }
     }
 

@@ -8,7 +8,7 @@ import itumulator.world.World;
 
 import java.awt.*;
 
-public class Burrow implements Actor, NonBlocking, DynamicDisplayInformationProvider {
+public class Burrow implements NonBlocking, DynamicDisplayInformationProvider {
 
 
     private final boolean madeByBigAnimal;
@@ -17,15 +17,11 @@ public class Burrow implements Actor, NonBlocking, DynamicDisplayInformationProv
         this.madeByBigAnimal = madeByBigAnimal;
     }
 
-    @Override
-    public void act(World w) {
-
-    }
-
     /** Ændrer billedet(størrelsen) af hullet afhængigt af hvem der har lavet det.
      *
      * @return om det er et lille eller stort hul
      */
+
     @Override
     public DisplayInformation getInformation() {
         if (madeByBigAnimal) {
