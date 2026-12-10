@@ -35,7 +35,7 @@ public class WolfTest {
 
     // K2-1c
     @Test
-    void wolfMovesTowardPreyAndKillsItWhenWithinReach() {
+    void wolfMovesTowardPreyAndDealsDamageOverMultipleAttacks() {
         World world = new World(3);
         Location preyTile = new Location(2, 0);
         Wolf wolf = new Wolf();
@@ -47,18 +47,23 @@ public class WolfTest {
         wolf.walk(world);
         assertEquals(1, wolf.tileDistance(world.getLocation(wolf), preyTile));
 
+        int attacksToKill = (Rabbit.STARTING_ENERGY + 4) / 5;
+        for (int attack = 1; attack < attacksToKill; attack++) {
+            wolf.walk(world);
+            assertTrue(world.contains(rabbit), "The rabbit should survive attack " + attack);
+        }
         wolf.walk(world);
 
-        assertFalse(world.contains(rabbit));
+        assertFalse(world.contains(rabbit), "The rabbit should die when its energy runs out");
         assertInstanceOf(Carcass.class, world.getNonBlocking(preyTile));
     }
 
     @Test
-    void wolfStartsHuntingARabbitThreeTilesAway() {
-        World world = new World(6);
+    void wolfStartsHuntingARabbitFiveTilesAway() {
+        World world = new World(7);
         Wolf wolf = new Wolf();
         Location start = new Location(0, 0);
-        Location prey = new Location(3, 0);
+        Location prey = new Location(5, 0);
 
         world.setTile(start, wolf);
         world.setTile(prey, new Rabbit());
@@ -67,7 +72,7 @@ public class WolfTest {
 
         wolf.walk(world);
 
-        assertEquals(2, wolf.tileDistance(world.getLocation(wolf), prey));
+        assertEquals(4, wolf.tileDistance(world.getLocation(wolf), prey));
     }
 
     // K2-1c, K3-1b
@@ -169,7 +174,7 @@ public class WolfTest {
 
         wolf.digHole(world);
         rival.digHole(world);
-        rival.gainEnergy(-99);
+        rival.gainEnergy(-39);
 
         wolf.act(world);
 
@@ -274,7 +279,9 @@ public class WolfTest {
         Wolf wolf = new Wolf();
 
         world.setTile(new Location(0, 0), wolf);
-        world.setTile(preyTile, new Rabbit());
+        Rabbit rabbit = new Rabbit();
+        rabbit.gainEnergy(5 - Rabbit.STARTING_ENERGY);
+        world.setTile(preyTile, rabbit);
 
         wolf.act(world);
 

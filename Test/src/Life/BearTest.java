@@ -22,7 +22,7 @@ public class BearTest {
 
     // K2-4b
     @Test
-    void bearApproachesPreyAndDrainsItsEnergyOnAttack() {
+    void bearApproachesAndKillsARabbitInItsTerritory() {
         World world = new World(4);
         Location home = new Location(1, 1);
         Location preyTile = new Location(3, 1);
@@ -35,9 +35,8 @@ public class BearTest {
         assertEquals(1, bear.tileDistance(world.getLocation(bear), preyTile));
         bear.act(world);
 
-        assertTrue(world.contains(rabbit), "A healthy rabbit should survive one attack");
-        assertTrue(turnsUntilEnergyRunsOut(world, rabbit) < 20,
-                "The attack should reduce the rabbit's energy");
+        assertFalse(world.contains(rabbit), "The rabbit should die when the bear attacks");
+        assertInstanceOf(Carcass.class, world.getNonBlocking(preyTile));
     }
 
     // K2-4b, K2-5a
@@ -52,7 +51,7 @@ public class BearTest {
         world.setTile(home, bear);
         world.setTile(wolfTile, wolf);
         world.setTile(new Location(0, 1), rabbit);
-        wolf.gainEnergy(-97);
+        wolf.gainEnergy(-35);
 
         bear.act(world);
         assertEquals(1, bear.tileDistance(world.getLocation(bear), wolfTile));
