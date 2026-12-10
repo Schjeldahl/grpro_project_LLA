@@ -4,6 +4,7 @@ package Life;
 import itumulator.world.Location;
 import itumulator.world.World;
 import org.junit.jupiter.api.Test;
+import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -285,5 +286,30 @@ public class WolfTest {
 
         assertEquals(preyTile, world.getLocation(wolf));
         assertTrue(carcass.getEnergy() < meatBeforeMeal);
+    }
+
+    @Test
+    void wolvesCanReproduceAtTheirDen() {
+        World world = new World(3);
+        Location denTile = new Location(1, 1);
+        Location packMateTile = new Location(2, 1);
+
+        Wolf.Pack pack = new Wolf.Pack();
+        Wolf wolf = new Wolf(pack);
+        Wolf packMate = new Wolf(pack);
+
+        world.setTile(denTile, wolf);
+        world.setTile(packMateTile, packMate);
+
+        wolf.digHole(world);
+        wolf.r.setSeed(0);
+
+        wolf.act(world);
+
+        Set<Location> locations = world.getSurroundingTiles(denTile, 3);
+        locations.add(denTile);
+
+        assertEquals(3, world.getAll(Wolf.class, locations).size(),
+                "Wolves from the same pack should be able to reproduce at their den");
     }
 }
