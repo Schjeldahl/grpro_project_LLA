@@ -42,7 +42,7 @@ public class Main {
 
 
         p.show();
-        p.simulate();
+
 
     }
 
