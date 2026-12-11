@@ -1,0 +1,304 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="0ce37dd3-da4d-4454-9032-97948f7a3928" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/allclasses-index.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/allpackages-index.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/element-list" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/help-doc.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/index-all.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/index.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/display/Canvas.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/display/Frame.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/display/animation/AnimationFactory.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/display/animation/ObjectInformation.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/display/animation/components/Animation.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/display/animation/components/AnimationFrame.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/display/animation/components/AnimationSet.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/display/animation/components/AppearAnimation.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/display/animation/components/DayNightAnimation.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/display/animation/components/HideAnimation.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/display/animation/components/MoveAnimation.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/display/animation/components/StillAnimation.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/display/animation/components/package-summary.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/display/animation/components/package-tree.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/display/animation/package-summary.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/display/animation/package-tree.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/display/overlay/Cloud.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/display/overlay/OverlayCanvas.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/display/overlay/package-summary.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/display/overlay/package-tree.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/display/package-summary.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/display/package-tree.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/display/utility/DayNightHelper.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/display/utility/ImageResourceCache.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/display/utility/ImageUtility.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/display/utility/IsomorphicCoordinateFactory.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/display/utility/IsomorphicUtility.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/display/utility/Point2DInt.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/display/utility/package-summary.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/display/utility/package-tree.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/executable/DisplayInformation.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/executable/DynamicDisplayInformationProvider.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/executable/Program.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/executable/package-summary.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/executable/package-tree.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/simulator/Actor.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/simulator/Simulator.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/simulator/package-summary.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/simulator/package-tree.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/world/Location.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/world/NonBlocking.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/world/World.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/world/package-summary.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/itumulator/world/package-tree.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/jquery-ui.overrides.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/legal/ADDITIONAL_LICENSE_INFO" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/legal/ASSEMBLY_EXCEPTION" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/legal/LICENSE" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/legal/jquery.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/legal/jqueryUI.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/member-search-index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/module-search-index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/overview-summary.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/overview-tree.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/package-search-index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/resources/glass.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/resources/x.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/script-dir/images/ui-bg_glass_55_fbf9ee_1x400.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/script-dir/images/ui-bg_glass_65_dadada_1x400.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/script-dir/images/ui-bg_glass_75_dadada_1x400.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/script-dir/images/ui-bg_glass_75_e6e6e6_1x400.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/script-dir/images/ui-bg_glass_95_fef1ec_1x400.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/script-dir/images/ui-bg_highlight-soft_75_cccccc_1x100.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/script-dir/images/ui-icons_222222_256x240.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/script-dir/images/ui-icons_2e83ff_256x240.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/script-dir/images/ui-icons_454545_256x240.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/script-dir/images/ui-icons_888888_256x240.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/script-dir/images/ui-icons_cd0a0a_256x240.png" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/script-dir/jquery-3.5.1.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/script-dir/jquery-ui.min.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/script-dir/jquery-ui.min.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/script-dir/jquery-ui.structure.min.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/script.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/search.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/serialized-form.html" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/stylesheet.css" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/tag-search-index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/type-search-index.js" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/grpro_project-2.iml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/inputs/homemade/t1.txt" beforeDir="false" afterPath="$PROJECT_DIR$/inputs/homemade/t1.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/Life/Animals.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/Life/AnimalsTest$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/Life/AnimalsTest$2.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/Life/AnimalsTest.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/Life/Bear.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/Life/Burrow.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/Life/Bush.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/Life/Carcass.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/Life/Fungi.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/Life/Grass.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/Life/Rabbit.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/Life/RabbitTest.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/Life/Wolf$Pack.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/Life/Wolf.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/Life/WolfBurrow.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/Main.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/MainTest.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/Placement.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/PlacementTest.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/display/Canvas.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/display/Frame$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/display/Frame$2.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/display/Frame$ReactingImageButton$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/display/Frame$ReactingImageButton.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/display/Frame.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/display/animation/AnimationFactory.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/display/animation/ObjectInformation.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/display/animation/components/Animation.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/display/animation/components/AnimationFrame.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/display/animation/components/AnimationSet.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/display/animation/components/AppearAnimation.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/display/animation/components/DayNightAnimation.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/display/animation/components/HideAnimation.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/display/animation/components/MoveAnimation.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/display/animation/components/StillAnimation.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/display/overlay/Cloud.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/display/overlay/OverlayCanvas$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/display/overlay/OverlayCanvas.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/display/utility/DayNightHelper$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/display/utility/DayNightHelper.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/display/utility/ImageResourceCache.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/display/utility/ImageUtility.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/display/utility/IsomorphicCoordinateFactory.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/display/utility/IsomorphicUtility.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/display/utility/Point2DInt.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/executable/DisplayInformation.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/executable/DynamicDisplayInformationProvider.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/executable/Program.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/simulator/Actor.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/simulator/Simulator$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/simulator/Simulator.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/world/Location.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/world/NonBlocking.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/grpro_project-2/itumulator/world/World.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/test/Test/Life/AnimalsTest$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/test/Test/Life/AnimalsTest$2.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/test/Test/Life/AnimalsTest.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/test/Test/Life/BurrowTest.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/test/Test/Life/BushTest.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/test/Test/Life/CarcassTest.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/test/Test/Life/FungiTest.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/test/Test/Life/GrassTest.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/test/Test/Life/RabbitTest.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/test/Test/MainTest.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/test/Test/PlacementTest.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/Main.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/Main.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
+  "lastFilter": {
+    "state": "OPEN",
+    "assignee": "Schjeldahl"
+  }
+}]]></component>
+  <component name="GithubPullRequestsUISettings"><![CDATA[{
+  "selectedUrlAndAccountId": {
+    "url": "https://github.com/Schjeldahl/grpro_project_LLA.git",
+    "accountId": "7347eeb9-4b0b-4c2b-b3c4-6175bd7cbf45"
+  }
+}]]></component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.1127202030808037" />
+      <entry key="MS500" value="1.8724650208189355" />
+      <entry key="S2" value="4.399429923417955" />
+      <entry key="S5" value="8.37348522878579" />
+      <entry key="S10" value="13.175383487735694" />
+      <entry key="S30" value="27.368027955696192" />
+      <entry key="S60" value="42.52380049001977" />
+      <entry key="M2" value="59.83494932025957" />
+      <entry key="M5" value="81.52348211965752" />
+      <entry key="M10" value="94.96922636962401" />
+      <entry key="M15" value="103.33536400560696" />
+      <entry key="M30" value="124.21913451626892" />
+      <entry key="H1" value="150.36387653649953" />
+      <entry key="H2" value="172.56535757172983" />
+      <entry key="H4" value="187.23317628426935" />
+      <entry key="D1" value="201.79593710039086" />
+      <entry key="W1" value="204.53592857038487" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="1.0748172937929676" />
+      <entry key="MS500" value="1.8596599126442659" />
+      <entry key="S2" value="4.391808583426248" />
+      <entry key="S5" value="8.36763447251452" />
+      <entry key="S10" value="13.170785538570016" />
+      <entry key="S30" value="27.364836562638096" />
+      <entry key="S60" value="42.52129685126409" />
+      <entry key="M2" value="59.83317216512482" />
+      <entry key="M5" value="81.52250246178039" />
+      <entry key="M10" value="94.96864976686336" />
+      <entry key="M15" value="103.33493902287917" />
+      <entry key="M30" value="124.21886374895027" />
+      <entry key="H1" value="150.36370190050033" />
+      <entry key="H2" value="172.5652531257998" />
+      <entry key="H4" value="187.23311833614295" />
+      <entry key="D1" value="201.79592648857172" />
+      <entry key="W1" value="204.53592702868696" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo"><![CDATA[{
+  "associatedIndex": 8,
+  "fromUser": false
+}]]></component>
+  <component name="ProjectId" id="3NJxSHRweKxJF1ZRhYOCXXzN30r" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.Main.executor": "Run",
+    "JUnit.All in Test.executor": "Run",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "main",
+    "ignore.virus.scanning.warn.message": "true",
+    "kotlin-language-version-configured": "true",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.jshint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.jshint": "",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm"
+  }
+}]]></component>
+  <component name="RunManager">
+    <configuration name="All in Test" type="JUnit" factoryName="JUnit" temporary="true" nameIsGenerated="true">
+      <module name="Test" />
+      <option name="PACKAGE_NAME" value="" />
+      <option name="TEST_OBJECT" value="package" />
+      <method v="2">
+        <option name="Make" enabled="true" />
+      </method>
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JUnit.All in Test" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-20b81b3600b3-intellij.indexing.shared.core-IU-263.8311.190" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="0ce37dd3-da4d-4454-9032-97948f7a3928" name="Changes" comment="" />
+      <created>1796978969209</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1796978969209</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
